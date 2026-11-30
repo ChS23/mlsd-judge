@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Проверка студенческих работ LLM-агентом: оценка качества и цикл улучшения"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "httpx>=0.28",
+]
 
 [build-system]
 requires = ["hatchling"]
