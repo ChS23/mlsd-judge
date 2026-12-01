@@ -1,4 +1,15 @@
-from judge.b0 import Chunk, bm25, chunks_of, notebook_text, pick, verify, words
+import zipfile
+
+from judge.b0 import (
+    Chunk,
+    bm25,
+    chunks_of,
+    docx_text,
+    notebook_text,
+    pick,
+    verify,
+    words,
+)
 
 
 def test_bm25_prefers_matching_chunk():
@@ -30,3 +41,16 @@ def test_closed_needs_real_quote():
     assert verify(fake, picked) == "unsure"
     assert verify({"state": "open"}, picked) == "open"
     assert verify({}, picked) == "unsure"
+
+
+def test_docx_paragraphs(tmp_path):
+    path = tmp_path / "work.docx"
+    body = (
+        "<w:document><w:body><w:p><w:r><w:t>Введение</w:t></w:r></w:p>"
+        '<w:p><w:r><w:t xml:space="preserve">Источник </w:t></w:r>'
+        "<w:r><w:t>[1]</w:t></w:r></w:p></w:body></w:document>"
+    )
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("word/document.xml", body)
+    assert docx_text(path) == "Введение\nИсточник [1]"
+    assert [c.path for c in chunks_of(tmp_path)] == ["work.docx"]

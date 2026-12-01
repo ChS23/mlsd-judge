@@ -24,6 +24,7 @@ import json
 import math
 import os
 import re
+import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,7 +36,7 @@ TEXT = {
     ".md", ".txt", ".py", ".ipynb", ".json", ".yaml", ".yml", ".toml", ".csv",
     ".ts", ".tsx", ".js", ".jsx", ".html", ".css", ".sql", ".sh", ".rst",
     ".java", ".kt", ".go", ".rs", ".dockerfile", ".cfg", ".ini", ".puml",
-    ".mmd", ".tex", ".xml", ".env.example",
+    ".mmd", ".tex", ".xml", ".env.example", ".bib", ".docx",
 }  # fmt: skip
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
 CHUNK = 40
@@ -75,7 +76,10 @@ def chunks_of(work: Path) -> list[Chunk]:
             continue
         if p.stat().st_size > MAX_FILE:
             continue
-        text = p.read_text("utf-8", errors="replace")
+        if p.suffix.lower() == ".docx":
+            text = docx_text(p)
+        else:
+            text = p.read_text("utf-8", errors="replace")
         if p.suffix == ".ipynb":
             text = notebook_text(text)
         lines = text.splitlines()
@@ -94,6 +98,21 @@ def notebook_text(raw: str) -> str:
         return raw
     cells = nb.get("cells") or []
     return "\n\n".join("".join(c.get("source") or []) for c in cells)
+
+
+def docx_text(path: Path) -> str:
+    """Абзацы документа Word по строке: работы практики сдаются в .docx."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            xml = z.read("word/document.xml").decode("utf-8", errors="replace")
+    except (zipfile.BadZipFile, KeyError):
+        return ""
+    paras = []
+    for para in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S):
+        text = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", para))
+        if text.strip():
+            paras.append(text)
+    return "\n".join(paras)
 
 
 def words(text: str) -> list[str]:
