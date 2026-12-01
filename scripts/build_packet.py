@@ -24,7 +24,18 @@ JUDGE_CHECK = "Автопроверка"
 
 GIT_ENV = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1", "GIT_TERMINAL_PROMPT": "0"}
 # Репозиторий студента это данные: хуки не запускаем, ссылки не разворачиваем
-GIT_SAFE = ["-c", "core.hooksPath=/dev/null", "-c", "core.symlinks=false"]
+GIT_SAFE = [
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "core.symlinks=false",
+    # закрытые репозитории практики: токен берём у gh на одну команду,
+    # глобальные настройки git не трогаем
+    "-c",
+    "credential.helper=",
+    "-c",
+    "credential.helper=!gh auth git-credential",
+]
 
 
 @dataclass(frozen=True)
