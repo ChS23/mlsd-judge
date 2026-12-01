@@ -50,9 +50,12 @@
 </main>
 <script>
 const CARDS = /*CARDS*/[];
+// метки, уже сохранённые в labels-human.json: браузерные ответы поверх них
+const SAVED = /*SAVED*/{};
 const KEY = "hw3-review";
 let answers = {};
 try { answers = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+answers = { ...SAVED, ...answers };
 let i = 0;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -9,7 +9,8 @@
   в слое совпадений (раздел 2.3 дизайн-документа).
 
 Пишет ``review/index.html``: страница открывается локально, ответы
-хранятся в браузере и выгружаются кнопкой в ``labels-human.json``.
+хранятся в браузере и выгружаются кнопкой в ``labels-human.json``. Метки,
+уже лежащие в этом файле, страница показывает как поставленные.
 Чей вердикт какой, на карточке не видно; мнение Codex скрыто до нажатия,
 чтобы не подталкивать к его метке. Повторный запуск добавляет новые
 карточки, ответы на старые остаются.
@@ -39,6 +40,10 @@ def mvp_states(folder: Path) -> dict[tuple[str, str], str]:
             for crit, state in (r.get("states") or {}).items():
                 out[(r["case"], crit)] = state
     return out
+
+
+def _js(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
 
 
 def pick_agreement(cid: str) -> bool:
@@ -95,8 +100,11 @@ def main() -> None:
     out = f / "review"
     out.mkdir(exist_ok=True)
     template = (Path(__file__).parent / "hw3_review_page.html").read_text("utf-8")
-    data = json.dumps(cards, ensure_ascii=False).replace("</", "<\\/")
-    (out / "index.html").write_text(template.replace("/*CARDS*/[]", data), "utf-8")
+    human = f / "labels-human.json"
+    saved = json.loads(human.read_text("utf-8")) if human.exists() else {}
+    page = template.replace("/*CARDS*/[]", _js(cards))
+    page = page.replace("/*SAVED*/{}", _js(saved))
+    (out / "index.html").write_text(page, "utf-8")
     print(f"карточек: {len(cards)}, {why}")
 
 
