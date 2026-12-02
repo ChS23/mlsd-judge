@@ -49,6 +49,9 @@ class Item:
     stratum: str = "agree"
     check_type: str = ""
     course: str = ""
+    # сколько вердиктов выгрузки представляет этот: эталон отбирали с
+    # квотами по ответу судьи, редкие ответы в нём чаще, чем в жизни
+    weight: float = 1.0
 
 
 # ---------------------------------------------------------------- суммы и PPI
@@ -69,14 +72,15 @@ def ppi_total(items: Sequence[Item], h: Callable[[Item, bool], float]) -> float:
         if it.stratum == "disagree":
             if it.human is None:
                 raise ValueError(f"у расхождения {it.key} нет метки человека")
-            total += h(it, it.human)
+            total += it.weight * h(it, it.human)
         else:
             agree.append(it)
-    total += sum(h(it, it.proxy) for it in agree)
+    total += sum(it.weight * h(it, it.proxy) for it in agree)
     labeled = [(it, it.human) for it in agree if it.human is not None]
     if labeled:
-        fix = sum(h(it, hum) - h(it, it.proxy) for it, hum in labeled) / len(labeled)
-        total += fix * len(agree)
+        fix = sum(it.weight * (h(it, hum) - h(it, it.proxy)) for it, hum in labeled)
+        fix /= sum(it.weight for it, _ in labeled)
+        total += fix * sum(it.weight for it in agree)
     return total
 
 
@@ -115,14 +119,15 @@ def scores(items: Sequence[Item], pred: dict[str, str]) -> Scores:
     closed_bad = ppi_total(its, count(CLOSED, False))
     open_good = ppi_total(its, count(OPEN, True))
     failed = ppi_total(its, lambda _it, t: float(not t))
-    passed = len(its) - failed
-    n_closed = sum(pred[it.key] == CLOSED for it in its)
-    n_open = sum(pred[it.key] == OPEN for it in its)
+    total = sum(it.weight for it in its)
+    passed = total - failed
+    n_closed = sum(it.weight for it in its if pred[it.key] == CLOSED)
+    n_open = sum(it.weight for it in its if pred[it.key] == OPEN)
     return Scores(
         false_closed=_ratio(closed_bad, n_closed),
         closed_of_failed=_ratio(closed_bad, failed),
         false_open=_ratio(open_good, passed),
-        coverage=_ratio(n_closed + n_open, len(its)),
+        coverage=_ratio(n_closed + n_open, total),
         n=len(its),
     )
 

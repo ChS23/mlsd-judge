@@ -122,3 +122,18 @@ def test_risk_threshold_takes_widest_safe_cut():
 
 def test_risk_threshold_none_when_too_few():
     assert risk_threshold([(0.1, True)], alpha=0.05) is None
+
+
+def test_weights_restore_population_shares():
+    # в эталоне поровну закрытых и открытых, в жизни закрытых втрое больше
+    items = [
+        Item("c1", "T1", proxy=False, human=False, stratum="disagree", weight=3),
+        Item("c2", "T2", proxy=True, human=True, stratum="disagree", weight=3),
+        Item("o1", "T1", proxy=False, human=False, stratum="disagree", weight=1),
+        Item("o2", "T2", proxy=False, human=False, stratum="disagree", weight=1),
+    ]
+    pred = {"c1": CLOSED, "c2": CLOSED, "o1": OPEN, "o2": OPEN}
+    s = scores(items, pred)
+    assert s.false_closed == pytest.approx(0.5)
+    # невыполненных 3 + 1 + 1 из 8, ложно закрыт один весом 3
+    assert s.closed_of_failed == pytest.approx(3 / 5)
