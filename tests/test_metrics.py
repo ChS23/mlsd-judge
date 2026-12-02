@@ -137,3 +137,13 @@ def test_weights_restore_population_shares():
     assert s.false_closed == pytest.approx(0.5)
     # невыполненных 3 + 1 + 1 из 8, ложно закрыт один весом 3
     assert s.closed_of_failed == pytest.approx(3 / 5)
+
+
+def test_loss_weights_errors_by_cost():
+    # одно ложное «закрыт», одно ложное «не закрыт», одно «не уверен», один верный
+    items = [
+        Item(k, "T1", proxy=t, human=t, stratum="disagree")
+        for k, t in (("a", False), ("b", True), ("c", True), ("d", True))
+    ]
+    pred = {"a": CLOSED, "b": OPEN, "c": UNSURE, "d": CLOSED}
+    assert scores(items, pred).loss == pytest.approx((5 + 1 + 0.5) / 4)

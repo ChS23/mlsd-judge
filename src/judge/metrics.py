@@ -30,6 +30,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
 
 CLOSED, OPEN, UNSURE = "closed", "open", "unsure"
+# веса функции потерь из этапа 2 раздела 2.3
+LOSS_CLOSED, LOSS_OPEN, LOSS_UNSURE = 5.0, 1.0, 0.5
 
 
 @dataclass(frozen=True)
@@ -100,6 +102,9 @@ class Scores:
     false_open: float  # (Н и +) / все +
     coverage: float  # (З + Н) / все
     n: int
+    # средние потери на вердикт по функции из этапа 2 раздела 2.3:
+    # 5 за ложное «закрыт», 1 за ложное «не закрыт», 0,5 за «не уверен»
+    loss: float = math.nan
 
 
 def _ratio(a: float, b: float) -> float:
@@ -123,12 +128,17 @@ def scores(items: Sequence[Item], pred: dict[str, str]) -> Scores:
     passed = total - failed
     n_closed = sum(it.weight for it in its if pred[it.key] == CLOSED)
     n_open = sum(it.weight for it in its if pred[it.key] == OPEN)
+    n_unsure = total - n_closed - n_open
     return Scores(
         false_closed=_ratio(closed_bad, n_closed),
         closed_of_failed=_ratio(closed_bad, failed),
         false_open=_ratio(open_good, passed),
         coverage=_ratio(n_closed + n_open, total),
         n=len(its),
+        loss=_ratio(
+            LOSS_CLOSED * closed_bad + LOSS_OPEN * open_good + LOSS_UNSURE * n_unsure,
+            total,
+        ),
     )
 
 

@@ -54,6 +54,8 @@ PARTS = {
 }
 # допуск правила из раздела 2.1, в долях
 TOLERANCE = 0.02
+# меньше стольких вердиктов с истиной у версии в части метрику не пишем
+MIN_N = 20
 
 
 def lines(path: Path) -> list[dict]:
@@ -177,13 +179,20 @@ def table(rows: list[dict], its: list[Item], out: list[str]) -> None:
             f"Вердиктов с истиной: {len(sub)}, команд: {len({i.team for i in sub})}.",
             "",
             "| Версия | Ошибки среди закрытых | Ложные «не закрыт» "
-            "| Закрытые среди невыполненных | Покрытие | n |",
-            "|---|---|---|---|---|---|",
+            "| Закрытые среди невыполненных | Покрытие | Потери L | n |",
+            "|---|---|---|---|---|---|---|",
         ]
         for s in SYSTEMS:
             pred = {r["id"]: r[s] for r in rows if r[s] and r["id"] in ids}
             common = [it for it in sub if it.key in pred]
             if not common:
+                continue
+            if len(common) < MIN_N:
+                # на пяти вердиктах доля прыгает от 0 до 100%, это не оценка
+                out.append(
+                    f"| {NAMES[s]} | мало вердиктов, не считаем | | | | "
+                    f"| {len(common)} |"
+                )
                 continue
 
             def stat(xs, metric, pred=pred):
@@ -198,6 +207,8 @@ def table(rows: list[dict], its: list[Item], out: list[str]) -> None:
             ):
                 est = estimate(common, lambda xs, m=metric: stat(xs, m), n=1000)
                 cells.append(f"{pct(est.value)} [{pct(est.low)}; {pct(est.high)}]")
+            est = estimate(common, lambda xs: stat(xs, "loss"), n=1000)
+            cells.append(f"{est.value:.3f} [{est.low:.3f}; {est.high:.3f}]")
             out.append(f"| {NAMES[s]} | " + " | ".join(cells) + f" | {len(common)} |")
         out.append("")
 
@@ -212,8 +223,8 @@ def admission(rows: list[dict], its: list[Item], out: list[str]) -> None:
         "командам. Ошибки и ложные «не закрыт» проходят, если верхняя граница "
         f"не выше {100 * TOLERANCE:.0f} п.п., покрытие если нижняя не ниже нуля.",
         "",
-        "| Против | Ошибки среди закрытых | Ложные «не закрыт» | Покрытие |",
-        "|---|---|---|---|",
+        "| Против | Ошибки среди закрытых | Ложные «не закрыт» | Покрытие | Потери L |",
+        "|---|---|---|---|---|",
     ]
     mvp = {r["id"]: r["mvp"] for r in rows if r["mvp"] and r["id"] in ids}
     for s in ("prod", "b0"):
@@ -230,6 +241,9 @@ def admission(rows: list[dict], its: list[Item], out: list[str]) -> None:
                 f"{pct(d.value)} [{pct(d.low)}; {pct(d.high)}] "
                 + ("проходит" if ok else "не проходит")
             )
+        # потери в правило допуска не входят, разница для выбора версии
+        d = paired_diff(sub, other, mvp, "loss", n=1000)
+        cells.append(f"{d.value:+.3f} [{d.low:+.3f}; {d.high:+.3f}]")
         out.append(f"| {NAMES[s]} | " + " | ".join(cells) + " |")
     out.append("")
 
