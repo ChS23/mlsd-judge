@@ -100,6 +100,11 @@ def collect(folder: Path) -> list[dict]:
         codex = json.loads(codex_path.read_text("utf-8")) if codex_path.exists() else {}
         run = runs.get(e["case"]) or {}
         state = mvp.get((e["case"], e["criterion"]))
+        # модель не ответила из-за лимита тарифа (429): это не ответ судьи,
+        # вердикт выпадает из сравнения MVP, как упавшая проверка
+        why = str((run.get("reasons") or {}).get(e["criterion"], ""))
+        if "Error code: 429" in why:
+            state = None
         base = UNSURE if e["criterion"] in (run.get("escalated") or []) else state
         h = human.get(cid) or {}
         rows.append(
