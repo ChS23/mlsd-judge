@@ -171,7 +171,7 @@ e169,T12,c3,holdout,3,supp-runs,llm,2.033,open,closed,open,open,не закры�
 e170,T15,c3,holdout,1,rw-bib,llm,2.033,open,unsure,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e171,T23,c3,holdout,1,rw-sources-real,llm,2.033,open,closed,open,open,не уверен,не закрыт,автор согласился с разбором по работе,False
 e172,X608a0e,c3,holdout,1,rw-sources-real,llm,2.033,open,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e173,X578512,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,open,open,не уверен,не уверен,автор согласился с разбором по работе,False
+e173,X578512,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,open,open,не уверен,не закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e174,T01,c3,holdout,2,plan-threats,llm,2.033,open,open,open,open,не закрыт,,,
 e175,T02,c3,holdout,2,plan-budget,llm,2.033,open,open,open,open,не закрыт,,,
 e176,T28,c3,holdout,1,rw-gap,llm,2.033,open,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
@@ -195,13 +195,13 @@ e193,T10,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,не з
 e194,X24012b,c3,holdout,3,results-baseline,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e195,T23,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e196,X5fcf72,c3,holdout,1,rw-bib,llm,5.383,closed,unsure,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e197,X578512,c3,holdout,1,rw-sources-real,llm,5.383,closed,unsure,closed,closed,не уверен,не уверен,автор согласился с разбором по работе,False
+e197,X578512,c3,holdout,1,rw-sources-real,llm,5.383,closed,unsure,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e198,X24012b,c3,holdout,1,rw-bib,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e199,T12,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e200,T16,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e201,T24,c3,holdout,1,rw-gap,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e202,T15,c3,holdout,1,rw-gap,llm,5.383,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e203,T13,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,не уверен,автор согласился с разбором по работе,False
+e203,T13,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e204,T26,c3,holdout,1,rw-cited-right,llm,5.383,closed,unsure,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e205,T27,c3,holdout,2,plan-metrics-data,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e206,T05,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
@@ -223,7 +223,7 @@ e221,T28,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,,,не закрыт,
 e222,T32,c3,holdout,1,rw-bib,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e223,T18,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e224,T18,c3,holdout,3,supp-runs,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e225,T07,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,не уверен,автор согласился с разбором по работе,False
+e225,T07,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e226,T16,c3,holdout,1,rw-gap,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e227,T14,c3,holdout,1,rw-gap,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e228,T07,c3,holdout,3,exp-log,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
@@ -231,7 +231,7 @@ e229,T13,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,closed,closed,зак
 e230,T28,c3,holdout,2,plan-metrics-data,llm,5.383,closed,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e231,T39,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e232,T14,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e233,T06,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,не уверен,автор согласился с разбором по работе,False
+e233,T06,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e234,X24012b,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e235,T07,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e236,T06,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
@@ -247,5 +247,5 @@ e245,T32,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,зак�
 e246,T15,c3,holdout,2,plan-threats,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e247,T16,c3,holdout,3,supp-data,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e248,T39,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e249,T29,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не уверен,не уверен,автор согласился с разбором по работе,False
+e249,T29,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e250,T37,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
