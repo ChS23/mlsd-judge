@@ -31,9 +31,22 @@ def lines(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text("utf-8").splitlines() if x]
 
 
+# прогоны MVP этого ДЗ по порядку: поздний перекрывает ранний. В runs/
+# кладут и другие эвалы судьи, их брать нельзя
+MVP_RUNS = ("mvp", "stage2", "stage2-rejudge")
+
+
+def mvp_results(folder: Path) -> list[Path]:
+    return [
+        folder / "runs" / name / "results.jsonl"
+        for name in MVP_RUNS
+        if (folder / "runs" / name / "results.jsonl").exists()
+    ]
+
+
 def mvp_states(folder: Path) -> dict[tuple[str, str], str]:
     out = {}
-    for run in sorted((folder / "runs").glob("*/results.jsonl")):
+    for run in mvp_results(folder):
         for r in lines(run):
             if r.get("error") or r.get("variant") != "scout":
                 continue

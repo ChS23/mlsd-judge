@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from anonymize_eda import load_salt, team_names
-from hw3_review_cards import mvp_states, pick_agreement
+from hw3_review_cards import mvp_results, mvp_states, pick_agreement
 from hw3_sample import pool_of
 
 from judge.metrics import CLOSED, OPEN, UNSURE, Item, estimate, paired_diff, scores
@@ -79,7 +79,7 @@ def weights(folder: Path, etalon: list[dict]) -> dict[tuple, float]:
 
 def mvp_runs(folder: Path) -> dict[str, dict]:
     out = {}
-    for run in sorted((folder / "runs").glob("*/results.jsonl")):
+    for run in mvp_results(folder):
         for r in lines(run):
             if not r.get("error") and r.get("variant") == "scout":
                 out[r["case"]] = r
@@ -136,14 +136,30 @@ def items_of(rows: list[dict]) -> list[Item]:
     """Вердикты с истиной: есть метка Codex, а у расхождения ещё и человека."""
     out = []
     for r in rows:
+        if r["human"] == "не уверен":
+            continue
+        human = RU.get(r["human"]) if r["human"] else None
         if r["codex"] not in RU:
+            # Codex не решил: метки модели нет, истина только у человека,
+            # такой вердикт целиком в слое расхождений
+            if human is None:
+                continue
+            out.append(
+                Item(
+                    r["id"],
+                    r["team"],
+                    human,
+                    human,
+                    "disagree",
+                    r["check_type"],
+                    r["course"],
+                    r["weight"],
+                )
+            )
             continue
         proxy = RU[r["codex"]]
         answers = [r[s] for s in SYSTEMS if r[s]]
         disagree = any((a == CLOSED) != proxy or a == UNSURE for a in answers)
-        if r["human"] == "не уверен":
-            continue
-        human = RU.get(r["human"]) if r["human"] else None
         if not disagree and not pick_agreement(r["id"]):
             human = None  # не из случайной части: поправку не смещаем
         if disagree and human is None:
@@ -272,7 +288,7 @@ def labels(rows: list[dict], out: list[str]) -> None:
 def costs(folder: Path, out: list[str]) -> None:
     # пересуд на готовой разведке времени и токенов разведки не несёт
     runs = []
-    for run in sorted((folder / "runs").glob("*/results.jsonl")):
+    for run in mvp_results(folder):
         runs += [
             r
             for r in lines(run)
