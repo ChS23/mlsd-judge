@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка эталона</title>
+<style>
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #6b6b6b; --line: #e3e3e3; --accent: #1a1a1a; --on: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --fg: #ececec; --muted: #9a9a9a; --line: #2e2e2e; --accent: #ececec; --on: #161616; }
+  }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  h1 { font-size: 20px; margin: 16px 0 4px; }
+  dl { margin: 12px 0; } dt { color: var(--muted); margin-top: 8px; } dd { margin: 0; }
+  a { color: inherit; }
+  code { font-size: 13px; word-break: break-all; }
+  .labels { display: flex; gap: 8px; margin: 20px 0 8px; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 6px; cursor: pointer; }
+  button.on { background: var(--accent); color: var(--on); border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 60px; font: inherit; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  details { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .quote { border-left: 2px solid var(--line); padding-left: 10px; margin: 6px 0; white-space: pre-wrap; }
+  .nav { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span id="pos" class="muted"></span>
+    <span><button id="export">Выгрузить ответы</button></span>
+  </div>
+  <div id="card"></div>
+  <div class="labels">
+    <button data-l="закрыт">1 закрыт</button>
+    <button data-l="не закрыт">2 не закрыт</button>
+    <button data-l="не уверен">3 не уверен</button>
+  </div>
+  <label class="muted" for="note">Заметка</label>
+  <textarea id="note"></textarea>
+  <div class="nav">
+    <button id="prev">← назад</button>
+    <button id="next">дальше →</button>
+    <button id="todo">к первой без ответа</button>
+  </div>
+  <p class="muted">Клавиши: 1, 2, 3 ставят метку, стрелки листают. Ответы хранятся в этом браузере.</p>
+</main>
+<script>
+const CARDS = /*CARDS*/[];
+// метки, уже сохранённые в labels-human.json: браузерные ответы поверх них
+const SAVED = /*SAVED*/{};
+const KEY = "hw3-review";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+answers = { ...SAVED, ...answers };
+let i = 0;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render() {
+  const c = CARDS[i];
+  const a = answers[c.id] || {};
+  const done = CARDS.filter(x => answers[x.id]?.label).length;
+  document.getElementById("pos").textContent = `${i + 1} из ${CARDS.length}, с ответом ${done}`;
+  const gh = `https://github.com/${c.repo}`;
+  document.getElementById("card").innerHTML = `
+    <h1>${esc(c.criterion)}</h1>
+    <div class="muted">${esc(c.id)}, ${esc(c.work)}${c.role ? ", роль " + esc(c.role) : ""}</div>
+    <dl>
+      ${[["Что искать", c.check.find], ["Хорошо", c.check.good], ["Плохо", c.check.bad],
+         ["Схема", c.check.schema && JSON.stringify(c.check.schema)]]
+        .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}
+      <dt>Работа</dt><dd><a href="${gh}/tree/${c.sha}" target="_blank" rel="noopener">файлы на коммите</a>,
+        <a href="${gh}/pull/${c.pr}" target="_blank" rel="noopener">PR ${c.pr}</a></dd>
+      <dt>Пакет</dt><dd><code>${esc(c.packet)}</code></dd>
+    </dl>
+    <details><summary>Мнение Codex</summary>
+      <p><b>${esc(c.codex.label)}</b>, уверенность ${esc(c.codex.confidence)}</p>
+      <p>${esc(c.codex.note)}</p>
+      ${c.codex.evidence.map(e => `<div class="quote"><span class="muted">${esc(e.path)}</span>\n${esc(e.quote)}</div>`).join("")}
+    </details>`;
+  document.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === a.label));
+  document.getElementById("note").value = a.note || "";
+}
+function setLabel(l) {
+  const c = CARDS[i];
+  answers[c.id] = { ...(answers[c.id] || {}), label: l, at: new Date().toISOString() };
+  save(); render();
+}
+function go(d) { i = Math.max(0, Math.min(CARDS.length - 1, i + d)); render(); }
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => setLabel(b.dataset.l));
+document.getElementById("note").oninput = e => {
+  const c = CARDS[i]; answers[c.id] = { ...(answers[c.id] || {}), note: e.target.value }; save();
+};
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+document.getElementById("todo").onclick = () => {
+  const k = CARDS.findIndex(x => !answers[x.id]?.label); if (k >= 0) { i = k; render(); }
+};
+document.getElementById("export").onclick = () => {
+  const blob = new Blob([JSON.stringify(answers, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "labels-human.json"; a.click();
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.key === "1") setLabel("закрыт");
+  if (e.key === "2") setLabel("не закрыт");
+  if (e.key === "3") setLabel("не уверен");
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+if (CARDS.length) render(); else document.getElementById("card").textContent = "Карточек нет.";
+</script>
+</body>
+</html>
