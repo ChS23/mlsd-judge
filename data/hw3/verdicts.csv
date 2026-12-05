@@ -5,30 +5,30 @@ e003,T36,c4,work,5,lab5-gates-green,structure,1.0,open,open,open,open,не за�
 e004,T30,c4,work,3,lab3-metrics-counted,llm,1.0,open,open,open,open,не закрыт,,,
 e005,T09,c4,work,6,lab6-gates-demo-tag,structure,1.0,open,open,open,open,не закрыт,не закрыт,автор на странице проверки,
 e006,T36,c4,work,2,lab2-erd-api,files,1.0,open,open,open,open,закрыт,закрыт,автор на странице проверки,
-e007,T08,c4,holdout,4,lab4-integration-tests,llm,1.0,open,unsure,,,не закрыт,не закрыт,автор на странице проверки,
+e007,T08,c4,holdout,4,lab4-integration-tests,llm,1.0,open,unsure,closed,closed,не закрыт,не закрыт,автор на странице проверки,
 e008,T25,c4,work,4,lab4-burndown,llm,1.0,open,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,True
 e009,T19,c4,work,4,lab4-full-evals,structure,1.0,open,closed,open,open,не закрыт,закрыт,автор согласился с разбором по работе,False
-e010,T34,c4,holdout,5,lab5-uptime,llm,1.0,open,closed,,,не закрыт,не закрыт,автор на странице проверки,
+e010,T34,c4,holdout,5,lab5-uptime,llm,1.0,open,closed,open,open,не закрыт,не закрыт,автор на странице проверки,
 e011,T36,c4,work,1,lab1-research-sources,llm,1.0,open,open,open,open,не закрыт,,,
-e012,T34,c4,holdout,1,lab1-research-sources,llm,1.0,open,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e012,T34,c4,holdout,1,lab1-research-sources,llm,1.0,open,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e013,T08,c4,holdout,2,lab2-golden-dataset,llm,1.0,open,closed,open,open,закрыт,закрыт,автор согласился с разбором по работе,False
 e014,T09,c4,work,5,lab5-gates-green,structure,1.0,open,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e015,T31,c4,work,5,lab5-uptime,llm,1.0,open,closed,open,open,закрыт,не закрыт,автор согласился с разбором по работе,False
-e016,T08,c4,holdout,1,lab1-glossary,llm,1.0,open,closed,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e016,T08,c4,holdout,1,lab1-glossary,llm,1.0,open,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e017,T31,c4,work,4,lab4-attacks-closed,llm,1.0,open,open,open,open,не закрыт,,,
 e018,T34,c4,holdout,4,lab4-token-limits,llm,1.0,open,open,open,open,не закрыт,,,
 e019,T30,c4,work,2,lab2-golden-dataset,llm,1.0,open,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e020,T30,c4,work,3,lab3-experiments-reproducible,llm,1.0,open,closed,open,open,закрыт,закрыт,автор согласился с разбором по работе,False
-e021,T08,c4,holdout,1,lab1-dataset-plan,llm,1.0,open,closed,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e021,T08,c4,holdout,1,lab1-dataset-plan,llm,1.0,open,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e022,T31,c4,work,4,lab4-attacks,llm,1.0,open,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e023,T34,c4,holdout,4,lab4-cd,structure,1.0,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e024,T30,c4,work,3,lab3-evals-baseline,structure,1.0,open,open,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e025,T31,c4,work,4,lab4-acceptance,llm,1.0,open,open,unsure,open,не закрыт,,,
 e026,T25,c4,work,3,lab3-e2e,llm,1.333,unsure,open,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e027,T36,c4,work,3,lab3-evals-baseline,structure,1.333,unsure,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e028,T34,c4,holdout,5,lab5-load-test,llm,1.333,unsure,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e028,T34,c4,holdout,5,lab5-load-test,llm,1.333,unsure,open,unsure,unsure,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e029,T09,c4,work,3,lab3-metrics-counted,llm,1.333,unsure,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
-e030,T08,c4,holdout,3,lab3-metrics-counted,llm,1.333,unsure,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e030,T08,c4,holdout,3,lab3-metrics-counted,llm,1.333,unsure,open,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e031,T31,c4,work,4,lab4-burndown,llm,1.333,unsure,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e032,T25,c4,work,5,lab5-ai-final-metrics,llm,1.333,unsure,closed,open,open,не закрыт,закрыт,автор согласился с разбором по работе,False
 e033,T31,c4,work,2,lab2-erd-api,files,1.333,unsure,open,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
@@ -43,36 +43,36 @@ e041,T36,c4,work,2,lab2-threat-model,llm,2.736,closed,closed,closed,closed,за�
 e042,T36,c4,work,5,lab5-failure-modes,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e043,T25,c4,work,3,lab3-error-report,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e044,T19,c4,work,4,lab4-mvp-scope,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e045,T08,c4,holdout,2,lab2-spike-notes,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e045,T08,c4,holdout,2,lab2-spike-notes,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e046,T31,c4,work,5,lab5-load-test,llm,2.736,closed,unsure,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e047,T34,c4,holdout,3,lab3-experiments-reproducible,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e048,T08,c4,holdout,1,lab1-hypotheses,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e047,T34,c4,holdout,3,lab3-experiments-reproducible,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e048,T08,c4,holdout,1,lab1-hypotheses,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e049,T30,c4,work,4,lab4-cd,structure,2.736,closed,unsure,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e050,T09,c4,work,3,lab3-chain,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e051,T25,c4,work,2,lab2-ai-pipeline,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e052,T19,c4,work,3,lab3-error-report,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e053,T09,c4,work,5,lab5-ai-final-metrics,llm,2.736,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e054,T09,c4,work,2,lab2-dod-written,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e055,T34,c4,holdout,2,lab2-spike-notes,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e055,T34,c4,holdout,2,lab2-spike-notes,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e056,T19,c4,work,5,lab5-narrative,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e057,T34,c4,holdout,5,lab5-failure-modes,llm,2.736,closed,open,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e057,T34,c4,holdout,5,lab5-failure-modes,llm,2.736,closed,open,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e058,T25,c4,work,5,lab5-ai-docs,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e059,T25,c4,work,6,lab6-ai-failure,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e060,T19,c4,work,2,lab2-golden-dataset,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e061,T09,c4,work,4,lab4-tool-contract,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e062,T08,c4,holdout,4,lab4-tool-contract,llm,2.736,closed,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e062,T08,c4,holdout,4,lab4-tool-contract,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e063,T30,c4,work,3,lab3-evals-ci,structure,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e064,T25,c4,work,4,lab4-tool-contract,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e065,T34,c4,holdout,4,lab4-prompts-versioned,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e065,T34,c4,holdout,4,lab4-prompts-versioned,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e066,T36,c4,work,4,lab4-cost,llm,2.736,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e067,T34,c4,holdout,1,lab1-approach-price,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e067,T34,c4,holdout,1,lab1-approach-price,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e068,T31,c4,work,4,lab4-cd,structure,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e069,T36,c4,work,1,lab1-approach-price,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e070,T09,c4,work,6,lab6-plan-b,llm,2.736,closed,closed,,,закрыт,,,
 e071,T31,c4,work,2,lab2-threat-model,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e072,T36,c4,work,3,lab3-next-sprint,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e073,T30,c4,work,2,lab2-test-plan,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e074,T08,c4,holdout,3,lab3-tracing,llm,2.736,closed,closed,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e074,T08,c4,holdout,3,lab3-tracing,llm,2.736,closed,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e075,T31,c4,work,3,lab3-experiments-reproducible,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e076,T19,c4,work,6,lab6-numbers-on-slides,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e077,T09,c4,work,1,lab1-approach-price,llm,2.736,closed,closed,closed,closed,закрыт,,,
@@ -80,22 +80,22 @@ e078,T36,c4,work,2,lab2-spike-notes,llm,2.736,closed,closed,closed,closed,зак
 e079,T36,c4,work,5,lab5-final-evals,structure,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e080,T25,c4,work,3,lab3-requirements-v2,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e081,T19,c4,work,4,lab4-dashboard,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e082,T08,c4,holdout,2,lab2-adr-price,llm,2.736,closed,unsure,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e082,T08,c4,holdout,2,lab2-adr-price,llm,2.736,closed,unsure,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e083,T31,c4,work,5,lab5-failure-modes,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e084,T34,c4,holdout,3,lab3-tracing,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e085,T08,c4,holdout,1,lab1-prd,llm,2.736,closed,closed,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e084,T34,c4,holdout,3,lab3-tracing,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e085,T08,c4,holdout,1,lab1-prd,llm,2.736,closed,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e086,T30,c4,work,4,lab4-model-rights,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e087,T09,c4,work,3,lab3-next-sprint,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e088,T25,c4,work,2,lab2-roadmap-scope,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e089,T19,c4,work,3,lab3-requirements-v2,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e090,T09,c4,work,5,lab5-final-evals,structure,2.736,closed,closed,closed,closed,закрыт,,,
 e091,T09,c4,work,2,lab2-c4,files,2.736,closed,closed,closed,closed,закрыт,,,
-e092,T34,c4,holdout,2,lab2-erd-api,files,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e092,T34,c4,holdout,2,lab2-erd-api,files,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e093,T19,c4,work,5,lab5-todo-plan,llm,2.736,closed,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e094,T34,c4,holdout,5,lab5-ai-docs,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e094,T34,c4,holdout,5,lab5-ai-docs,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e095,T19,c4,work,2,lab2-c4,files,2.736,closed,closed,closed,closed,закрыт,,,
 e096,T09,c4,work,4,lab4-mvp-scope,llm,2.736,closed,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
-e097,T08,c4,holdout,4,lab4-mvp-scope,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e097,T08,c4,holdout,4,lab4-mvp-scope,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e098,T30,c4,work,3,lab3-chain,llm,2.736,closed,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e099,T25,c4,work,4,lab4-mvp-scope,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e100,T34,c4,holdout,4,lab4-model-rights,llm,2.736,closed,open,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
@@ -105,46 +105,46 @@ e103,T09,c4,work,6,lab6-demo-attacks,llm,2.736,closed,closed,closed,closed,за�
 e104,T31,c4,work,2,lab2-ai-pipeline,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e105,T36,c4,work,3,lab3-requirements-v2,llm,2.736,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e106,T30,c4,work,2,lab2-c4,files,2.736,closed,closed,closed,closed,закрыт,,,
-e107,T08,c4,holdout,3,lab3-next-sprint,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e107,T08,c4,holdout,3,lab3-next-sprint,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e108,T31,c4,work,3,lab3-evals-ci,structure,2.736,closed,closed,closed,closed,закрыт,,,
 e109,T19,c4,work,6,lab6-freeze,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e110,T36,c4,work,2,lab2-test-plan,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e111,T36,c4,work,5,lab5-narrative,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e112,T25,c4,work,3,lab3-experiments-reproducible,llm,2.736,closed,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e113,T19,c4,work,4,lab4-staging,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
-e114,T08,c4,holdout,2,lab2-uc-diagram,files,2.736,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e115,T34,c4,holdout,3,lab3-chain,llm,2.736,closed,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
-e116,T08,c4,holdout,1,lab1-brief,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e114,T08,c4,holdout,2,lab2-uc-diagram,files,2.736,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e115,T34,c4,holdout,3,lab3-chain,llm,2.736,closed,closed,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e116,T08,c4,holdout,1,lab1-brief,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e117,T30,c4,work,4,lab4-token-limits,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e118,T09,c4,work,3,lab3-e2e,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e119,T25,c4,work,2,lab2-adr-price,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e120,T19,c4,work,3,lab3-metrics-counted,llm,2.736,closed,open,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e121,T09,c4,work,5,lab5-security-report,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e122,T09,c4,work,2,lab2-spike-notes,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e123,T34,c4,holdout,2,lab2-ai-pipeline,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e123,T34,c4,holdout,2,lab2-ai-pipeline,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e124,T19,c4,work,5,lab5-ai-final-metrics,llm,2.736,closed,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e125,T34,c4,holdout,5,lab5-ai-final-metrics,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
+e125,T34,c4,holdout,5,lab5-ai-final-metrics,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e126,T19,c4,work,2,lab2-test-plan,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e127,T09,c4,work,4,lab4-staging,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
-e128,T08,c4,holdout,4,lab4-ab-code,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e128,T08,c4,holdout,4,lab4-ab-code,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e129,T30,c4,work,3,lab3-tracing,llm,2.736,closed,unsure,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e130,T25,c4,work,4,lab4-ab-code,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e131,T34,c4,holdout,4,lab4-retrieval-measured,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e131,T34,c4,holdout,4,lab4-retrieval-measured,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e132,T36,c4,work,4,lab4-prompts-versioned,llm,2.736,closed,unsure,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e133,T31,c4,work,4,lab4-integration-tests,llm,2.736,closed,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e134,T09,c4,work,6,lab6-demo-data,llm,2.736,closed,closed,,,закрыт,,,
 e135,T31,c4,work,2,lab2-model-choice,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
 e136,T36,c4,work,3,lab3-experiments-reproducible,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e137,T30,c4,work,2,lab2-ai-pipeline,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",
-e138,T08,c4,holdout,3,lab3-e2e,llm,2.736,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
+e138,T08,c4,holdout,3,lab3-e2e,llm,2.736,closed,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",
 e139,T31,c4,work,3,lab3-e2e,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e140,T19,c4,work,6,lab6-demo-attacks,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e141,T36,c4,work,2,lab2-golden-dataset,llm,2.736,closed,unsure,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e142,T36,c4,work,5,lab5-north-star,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e143,T25,c4,work,3,lab3-tracing,llm,2.736,closed,closed,closed,closed,закрыт,,,
 e144,T19,c4,work,4,lab4-ab-code,llm,2.736,closed,closed,closed,closed,закрыт,,,
-e145,T08,c4,holdout,2,lab2-model-choice,llm,2.736,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e146,T08,c4,holdout,1,lab1-ci-green,structure,2.736,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e145,T08,c4,holdout,2,lab2-model-choice,llm,2.736,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e146,T08,c4,holdout,1,lab1-ci-green,structure,2.736,closed,open,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e147,T30,c4,work,4,lab4-staging,llm,2.736,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e148,T09,c4,work,3,lab3-evals-baseline,structure,2.736,closed,closed,closed,closed,закрыт,,,
 e149,T25,c4,work,2,lab2-model-choice,llm,2.736,closed,closed,closed,closed,закрыт,,,
@@ -152,18 +152,18 @@ e150,T19,c4,work,3,lab3-evals-baseline,structure,2.736,closed,closed,closed,clos
 e151,T04,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e152,T16,c3,holdout,3,results-plan,llm,2.033,open,unsure,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e153,T37,c3,holdout,2,plan-baseline,llm,2.033,open,open,open,open,не закрыт,,,
-e154,T07,c3,holdout,1,rw-gap,llm,2.033,open,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e154,T07,c3,holdout,1,rw-gap,llm,2.033,open,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e155,T35,c3,holdout,1,rw-bib,llm,2.033,open,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e156,T10,c3,holdout,1,rw-gap,llm,2.033,open,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e156,T10,c3,holdout,1,rw-gap,llm,2.033,open,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e157,T27,c3,holdout,2,plan-hypothesis,llm,2.033,open,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e158,T29,c3,holdout,1,rw-gap,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e159,X24012b,c3,holdout,3,results-plan,llm,2.033,open,closed,unsure,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e160,T38,c3,holdout,1,rw-sources-real,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e161,T01,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e161,T01,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e162,T22,c3,holdout,1,rw-gap,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e163,T05,c3,holdout,1,rw-bib,llm,2.033,open,open,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e164,T03,c3,holdout,1,rw-bib,llm,2.033,open,unsure,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e165,T33,c3,holdout,1,rw-gap,llm,2.033,open,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e165,T33,c3,holdout,1,rw-gap,llm,2.033,open,open,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e166,X5fcf72,c3,holdout,3,exp-repeats,llm,2.033,open,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e167,T07,c3,holdout,3,supp-data,llm,2.033,open,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e168,T33,c3,holdout,2,plan-hypothesis,llm,2.033,open,closed,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
@@ -174,78 +174,78 @@ e172,X608a0e,c3,holdout,1,rw-sources-real,llm,2.033,open,closed,closed,closed,з
 e173,X578512,c3,holdout,1,rw-cited-right,llm,2.033,open,closed,open,open,не уверен,не закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
 e174,T01,c3,holdout,2,plan-threats,llm,2.033,open,open,open,open,не закрыт,,,
 e175,T02,c3,holdout,2,plan-budget,llm,2.033,open,open,open,open,не закрыт,,,
-e176,T28,c3,holdout,1,rw-gap,llm,2.033,open,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e176,T28,c3,holdout,1,rw-gap,llm,2.033,open,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e177,T10,c3,holdout,2,plan-baseline,llm,2.033,open,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e178,T28,c3,holdout,2,plan-baseline,llm,2.033,open,open,open,open,не закрыт,,,
 e179,T04,c3,holdout,1,rw-bib,llm,2.033,open,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e180,T37,c3,holdout,2,plan-hypothesis,llm,2.033,open,closed,open,open,не закрыт,закрыт,автор согласился с разбором по работе,False
 e181,T11,c3,holdout,1,rw-sources-real,llm,1.2,unsure,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e182,T22,c3,holdout,3,results-plan,llm,1.2,unsure,unsure,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e183,X24012b,c3,holdout,2,plan-baseline,llm,1.2,unsure,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e182,T22,c3,holdout,3,results-plan,llm,1.2,unsure,unsure,unsure,unsure,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e183,X24012b,c3,holdout,2,plan-baseline,llm,1.2,unsure,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e184,T05,c3,holdout,1,rw-cited-right,llm,1.2,unsure,closed,unsure,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e185,T22,c3,holdout,2,plan-budget,llm,1.2,unsure,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e186,T37,c3,holdout,1,rw-sources-real,llm,1.2,unsure,closed,,,не закрыт,закрыт,автор согласился с разбором по работе,False
+e185,T22,c3,holdout,2,plan-budget,llm,1.2,unsure,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e186,T37,c3,holdout,1,rw-sources-real,llm,1.2,unsure,closed,closed,closed,не закрыт,закрыт,автор согласился с разбором по работе,False
 e187,T03,c3,holdout,1,rw-gap,llm,1.2,unsure,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e188,T21,c3,holdout,2,plan-threats,llm,1.2,unsure,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e189,T20,c3,holdout,2,plan-metrics-data,llm,1.2,unsure,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e190,T26,c3,holdout,2,plan-metrics-data,llm,1.2,unsure,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e191,T23,c3,holdout,1,rw-bib,llm,5.383,closed,closed,closed,closed,закрыт,,,
-e192,X578512,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e192,X578512,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e193,T10,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e194,X24012b,c3,holdout,3,results-baseline,llm,5.383,closed,closed,closed,closed,закрыт,,,
-e195,T23,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e196,X5fcf72,c3,holdout,1,rw-bib,llm,5.383,closed,unsure,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e195,T23,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e196,X5fcf72,c3,holdout,1,rw-bib,llm,5.383,closed,unsure,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e197,X578512,c3,holdout,1,rw-sources-real,llm,5.383,closed,unsure,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
-e198,X24012b,c3,holdout,1,rw-bib,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e199,T12,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e200,T16,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e201,T24,c3,holdout,1,rw-gap,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e198,X24012b,c3,holdout,1,rw-bib,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e199,T12,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,unsure,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e200,T16,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e201,T24,c3,holdout,1,rw-gap,llm,5.383,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e202,T15,c3,holdout,1,rw-gap,llm,5.383,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e203,T13,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
-e204,T26,c3,holdout,1,rw-cited-right,llm,5.383,closed,unsure,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e203,T13,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
+e204,T26,c3,holdout,1,rw-cited-right,llm,5.383,closed,unsure,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e205,T27,c3,holdout,2,plan-metrics-data,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e206,T05,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e207,T22,c3,holdout,3,results-baseline,llm,5.383,closed,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e208,T02,c3,holdout,1,rw-bib,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e209,T17,c3,holdout,3,results-plan,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e206,T05,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e207,T22,c3,holdout,3,results-baseline,llm,5.383,closed,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e208,T02,c3,holdout,1,rw-bib,llm,5.383,closed,open,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e209,T17,c3,holdout,3,results-plan,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e210,T12,c3,holdout,3,exp-log,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e211,T35,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e211,T35,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e212,T24,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e213,T01,c3,holdout,1,rw-bib,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e213,T01,c3,holdout,1,rw-bib,llm,5.383,closed,open,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e214,T04,c3,holdout,1,rw-gap,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e215,X5fcf72,c3,holdout,3,results-plan,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e216,T05,c3,holdout,1,rw-gap,llm,5.383,closed,closed,unsure,closed,закрыт,,,
-e217,T29,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e218,T22,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e217,T29,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e218,T22,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e219,T35,c3,holdout,1,rw-gap,llm,5.383,closed,closed,closed,closed,закрыт,,,
-e220,T17,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e221,T28,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,,,не закрыт,закрыт,автор согласился с разбором по работе,False
-e222,T32,c3,holdout,1,rw-bib,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e223,T18,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e220,T17,c3,holdout,2,plan-baseline,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e221,T28,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,open,open,не закрыт,закрыт,автор согласился с разбором по работе,False
+e222,T32,c3,holdout,1,rw-bib,llm,5.383,closed,open,unsure,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e223,T18,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e224,T18,c3,holdout,3,supp-runs,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
-e225,T07,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
-e226,T16,c3,holdout,1,rw-gap,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e225,T07,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
+e226,T16,c3,holdout,1,rw-gap,llm,5.383,closed,closed,unsure,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e227,T14,c3,holdout,1,rw-gap,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e228,T07,c3,holdout,3,exp-log,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e229,T13,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e230,T28,c3,holdout,2,plan-metrics-data,llm,5.383,closed,closed,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e231,T39,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e232,T14,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e233,T06,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,,,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
-e234,X24012b,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e235,T07,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e231,T39,c3,holdout,1,rw-sources-real,llm,5.383,closed,open,unsure,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e232,T14,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e233,T06,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,unsure,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
+e234,X24012b,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e235,T07,c3,holdout,2,plan-analysis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e236,T06,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e237,T18,c3,holdout,1,rw-gap,llm,5.383,closed,open,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e237,T18,c3,holdout,1,rw-gap,llm,5.383,closed,open,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e238,T38,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
 e239,T20,c3,holdout,2,plan-budget,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e240,T37,c3,holdout,2,plan-metrics-data,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e241,T33,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,закрыт,,,
 e242,T02,c3,holdout,2,plan-threats,llm,5.383,closed,open,open,open,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e243,T10,c3,holdout,3,supp-data,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
-e244,T12,c3,holdout,2,plan-budget,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e243,T10,c3,holdout,3,supp-data,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e244,T12,c3,holdout,2,plan-budget,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e245,T32,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,закрыт,,,
-e246,T15,c3,holdout,2,plan-threats,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e246,T15,c3,holdout,2,plan-threats,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e247,T16,c3,holdout,3,supp-data,llm,5.383,closed,closed,closed,closed,закрыт,,,
-e248,T39,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,,,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
+e248,T39,c3,holdout,2,plan-hypothesis,llm,5.383,closed,closed,closed,closed,закрыт,закрыт,"метка Codex, автор принял после разбора доводов",False
 e249,T29,c3,holdout,1,rw-cited-right,llm,5.383,closed,closed,closed,closed,не уверен,закрыт,автор согласился со сверкой по аннотациям и текстам источников,False
-e250,T37,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,,,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
+e250,T37,c3,holdout,1,rw-cited-right,llm,5.383,closed,open,open,open,не закрыт,не закрыт,"метка Codex, автор принял после разбора доводов",False
