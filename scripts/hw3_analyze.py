@@ -304,8 +304,11 @@ def costs(folder: Path, out: list[str]) -> None:
 
     secs = [r["seconds"] / 60 for r in runs]
     tin = [r["tokens_in"] / 1e6 for r in runs]
-    esc = sum(len(r.get("escalated") or []) for r in runs)
-    crit = sum(len(r.get("states") or {}) for r in runs)
+    # передача считается по итоговым вердиктам: у пересуженной сдачи
+    # итог из пересуда, а время и токены из прогона с разведкой
+    final = mvp_runs(folder).values()
+    esc = sum(len(r.get("escalated") or []) for r in final)
+    crit = sum(len(r.get("states") or {}) for r in final)
     out += [
         "### Время и цена",
         "",

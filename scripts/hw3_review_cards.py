@@ -33,7 +33,8 @@ def lines(path: Path) -> list[dict]:
 
 # прогоны MVP этого ДЗ по порядку: поздний перекрывает ранний. В runs/
 # кладут и другие эвалы судьи, их брать нельзя
-MVP_RUNS = ("mvp", "stage2", "stage2-rejudge")
+# пересуд берётся уже с передачей сомнения (hw3_merge_escalation.py)
+MVP_RUNS = ("mvp", "stage2", "stage2-rejudge-merged")
 
 
 def mvp_results(folder: Path) -> list[Path]:
