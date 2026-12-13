@@ -58,8 +58,12 @@ class Limited:
 
     async def ask(self, model: str, system: str, user: str) -> Reply:
         self.stats.waiting += 1
-        async with self.sem:
+        try:
+            await self.sem.acquire()
+        finally:
+            # и при отмене в ожидании, иначе метрика ползёт вверх
             self.stats.waiting -= 1
+        try:
             self.stats.inflight += 1
             t = time.monotonic()
             try:
@@ -69,6 +73,8 @@ class Limited:
                 self.stats.seconds.append(time.monotonic() - t)
                 # хвост держим коротким: нужен для процентилей в /metrics
                 del self.stats.seconds[:-2000]
+        finally:
+            self.sem.release()
 
 
 class OpenAICompatible(Limited):

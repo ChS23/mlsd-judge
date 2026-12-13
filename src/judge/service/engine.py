@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import logging
 import shutil
 import tempfile
 from collections import Counter
@@ -26,7 +27,18 @@ if TYPE_CHECKING:
 
     from judge.service.llm import LLM
 
+log = logging.getLogger("judge.service")
+
 GIT_TIMEOUT = 120
+# работа студента недоверенная: только https, без сабмодулей по другим
+# протоколам, без запросов пароля и без чужих настроек git
+GIT_ENV = {
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ALLOW_PROTOCOL": "https",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "PATH": "/usr/bin:/bin:/usr/local/bin",
+}
 
 
 class Engine(Protocol):
@@ -41,10 +53,15 @@ async def checkout(work: Work) -> AsyncGenerator[Path]:
         if work.files is not None:
             await asyncio.to_thread(_write, root, work.files)
         elif work.repo is not None:
+            # «--» и --end-of-options: адрес и коммит не читаются как опции git
             await _git(
-                "clone", "--quiet", "--filter=blob:none", work.repo.url, str(root)
+                "clone", "--quiet", "--filter=blob:none", "--", work.repo.url, str(root)
             )
-            await _git("-C", str(root), "checkout", "--quiet", work.repo.commit)
+            where = ("-C", str(root))
+            await _git(
+                *where, "checkout", "--quiet", "--end-of-options", work.repo.commit
+            )
+            await asyncio.to_thread(_drop_links, root)
         yield root
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -61,21 +78,35 @@ def _write(root: Path, files: dict[str, str]) -> None:
         path.write_text(text, "utf-8")
 
 
+def _drop_links(root: Path) -> None:
+    """Симлинки из репозитория убираем: через них модель прочла бы файлы сервера."""
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            path.unlink()
+
+
 async def _git(*args: str) -> None:
+    cmd = next(a for a in args if a in ("clone", "checkout"))
     proc = await asyncio.create_subprocess_exec(
         "git",
         *args,
         stdout=asyncio.subprocess.DEVNULL,
         stderr=asyncio.subprocess.PIPE,
-        env={"GIT_TERMINAL_PROMPT": "0", "PATH": "/usr/bin:/bin:/usr/local/bin"},
+        env=GIT_ENV,
     )
     try:
         _, err = await asyncio.wait_for(proc.communicate(), GIT_TIMEOUT)
     except TimeoutError:
-        proc.kill()
-        raise RuntimeError("git не уложился в потолок времени") from None
+        raise RuntimeError(f"git {cmd} не уложился в потолок времени") from None
+    finally:
+        # отмена проверки или потолок: git не должен жить дальше без нас
+        if proc.returncode is None:
+            proc.kill()
+            await proc.wait()
     if proc.returncode:
-        raise RuntimeError(f"git {args[0]}: {err.decode()[-300:]}")
+        # вывод git в ответ не отдаём: в нём бывают строки чужих файлов
+        log.warning("git %s: %s", cmd, err.decode(errors="replace")[-500:])
+        raise RuntimeError(f"git {cmd} завершился с кодом {proc.returncode}")
 
 
 class B0:
@@ -104,9 +135,10 @@ class B0:
         # потолок на одну проверку: большая работа не забирает себе всю квоту,
         # общий потолок на сервис держит клиент модели
         sem = asyncio.Semaphore(self.criteria_at_once)
-        return list(
-            await asyncio.gather(*(self._one(c, chunks, sem) for c in task.criteria))
-        )
+        # TaskGroup: упал один критерий, остальные отменяются и не тратят квоту
+        async with asyncio.TaskGroup() as tg:
+            tasks = [tg.create_task(self._one(c, chunks, sem)) for c in task.criteria]
+        return [t.result() for t in tasks]
 
     async def _one(
         self, c: Criterion, chunks: list[b0.Chunk], sem: asyncio.Semaphore
@@ -129,9 +161,11 @@ class B0:
     async def _decide(
         self, cid: str, model: str, text: str, picked: list[b0.Chunk], n: int
     ) -> Verdict:
-        replies = await asyncio.gather(
-            *(self.llm.ask(model, b0.SYSTEM, text) for _ in range(n))
-        )
+        async with asyncio.TaskGroup() as tg:
+            asks = [
+                tg.create_task(self.llm.ask(model, b0.SYSTEM, text)) for _ in range(n)
+            ]
+        replies = [a.result() for a in asks]
         answers = [b0.parse(r.content) for r in replies]
         states = [b0.verify(a, picked) for a in answers]
         top, votes = Counter(states).most_common(1)[0]

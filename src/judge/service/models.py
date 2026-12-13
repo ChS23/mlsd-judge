@@ -28,8 +28,13 @@ class Criterion(BaseModel):
 class Repo(BaseModel):
     """Работа в git: сервис сам берёт её на нужном коммите."""
 
-    url: str = Field(pattern=r"^https://")
-    commit: str = Field(default="HEAD", max_length=64)
+    url: str = Field(pattern=r"^https://[^\s]+$", max_length=500)
+    # только хеш или HEAD: строка вида --опция ушла бы в git как опция
+    commit: str = Field(default="HEAD", pattern=r"^([0-9a-f]{7,40}|HEAD)$")
+
+
+MAX_FILES = 2000
+MAX_CHARS = 5_000_000
 
 
 class Work(BaseModel):
@@ -42,6 +47,14 @@ class Work(BaseModel):
     def one_source(self) -> Work:
         if (self.files is None) == (self.repo is None):
             raise ValueError("нужно одно из двух: files или repo")
+        # потолок на размер: одно задание не должно съесть память сервиса
+        if self.files is not None and (
+            len(self.files) > MAX_FILES
+            or sum(len(k) + len(v) for k, v in self.files.items()) > MAX_CHARS
+        ):
+            raise ValueError(
+                f"работа больше {MAX_FILES} файлов или {MAX_CHARS} символов"
+            )
         return self
 
 

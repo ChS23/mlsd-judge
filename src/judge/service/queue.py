@@ -4,7 +4,8 @@
 берёт её, на всю проверку есть потолок времени. Сорвалась, значит
 повтор с паузой; после трёх попыток проверка уходит человеку, а не
 пропадает (требование «сохранность сдач» из 1.2). Хранилище в памяти:
-в платформе состояние держит центр в Postgres, здесь сервис один.
+в платформе состояние держит центр в Postgres и сдача переживает
+перезапуск судьи; этот сервис при перезапуске теряет свою очередь.
 """
 
 from __future__ import annotations
@@ -70,10 +71,12 @@ class Checks:
         deadline: float,
         backoff: tuple[float, ...] = (5.0, 30.0),
         max_queue: int = 1000,
+        keep: float = 3600.0,
     ) -> None:
         self.engine, self.workers, self.deadline = engine, workers, deadline
-        self.backoff = backoff
+        self.backoff, self.keep = backoff, keep
         self.items: dict[str, Item] = {}
+        self._later: set[asyncio.Task] = set()
         self.queue: asyncio.Queue[str] = asyncio.Queue(max_queue)
         self.busy = 0
         self.totals = Totals()
@@ -90,9 +93,26 @@ class Checks:
         self._tasks = [asyncio.create_task(self._work(i)) for i in range(self.workers)]
 
     async def stop(self) -> None:
-        for t in self._tasks:
+        tasks = [*self._tasks, *self._later]
+        for t in tasks:
             t.cancel()
-        await asyncio.gather(*self._tasks, return_exceptions=True)
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def _requeue(self, item_id: str, delay: float) -> None:
+        await asyncio.sleep(delay)
+        # put, а не put_nowait: повтор ждёт места в очереди, а не теряется
+        await self.queue.put(item_id)
+
+    def _forget_old(self) -> None:
+        """Законченные проверки держим ``keep`` секунд: клиент успеет забрать."""
+        edge = time.time() - self.keep
+        old = [
+            i
+            for i, it in self.items.items()
+            if it.finished_at is not None and it.finished_at < edge
+        ]
+        for i in old:
+            del self.items[i]
 
     async def _work(self, n: int) -> None:
         while True:
@@ -125,11 +145,10 @@ class Checks:
             if item.attempt < MAX_ATTEMPTS:
                 self.totals.retries += 1
                 item.status = "queued"
-                asyncio.get_running_loop().call_later(
-                    self.backoff[min(item.attempt, len(self.backoff)) - 1],
-                    self.queue.put_nowait,
-                    item.id,
-                )
+                delay = self.backoff[min(item.attempt, len(self.backoff)) - 1]
+                task = asyncio.create_task(self._requeue(item.id, delay))
+                self._later.add(task)
+                task.add_done_callback(self._later.discard)
                 return
             # попытки кончились: каждый критерий ждёт человека, сдача не теряется
             item.status = "to_human"
@@ -145,3 +164,4 @@ class Checks:
         self.totals.seconds.append(item.finished_at - item.created_at)
         del self.totals.seconds[:-5000]
         del self.totals.waited[:-5000]
+        self._forget_old()

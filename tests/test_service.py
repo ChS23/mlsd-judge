@@ -227,3 +227,124 @@ async def test_replay_repeats_prod_check_through_model_client():
     assert [a["seconds"] for a in asks] == [150.0] * 4
     assert [v.state for v in verdicts] == [State.open, State.open]
     assert verdicts[0].tokens_in == 28
+
+
+@pytest.fixture
+def stuck(monkeypatch):
+    """Сервис без обработчиков и с очередью на одну проверку."""
+    monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    monkeypatch.setenv("JUDGE_WORKERS", "0")
+    monkeypatch.setenv("JUDGE_MAX_QUEUE", "1")
+    from judge.service.app import app
+
+    with TestClient(app) as c:
+        yield c
+
+
+def test_full_queue_says_when_to_come_back(stuck):
+    body = {"work": {"files": WORK}, "criteria": CRITERIA}
+    assert stuck.post("/v1/checks", json=body).status_code == 202
+    r = stuck.post("/v1/checks", json=body)
+    assert r.status_code == 503
+    assert r.headers["retry-after"] == "30"
+    assert stuck.get("/ready").status_code == 503
+
+
+def test_git_option_in_commit_is_refused(stuck):
+    repo = {
+        "url": "https://github.com/ChS23/mlsd-judge",
+        "commit": "--pathspec-from-file=/etc/passwd",
+    }
+    r = stuck.post("/v1/checks", json={"work": {"repo": repo}, "criteria": CRITERIA})
+    assert r.status_code == 422
+
+
+def test_repo_only_from_allowed_hosts(stuck):
+    repo = {"url": "https://10.0.0.1/internal.git"}
+    r = stuck.post("/v1/checks", json={"work": {"repo": repo}, "criteria": CRITERIA})
+    assert r.status_code == 422
+
+
+def test_huge_body_is_cut_before_parsing(stuck):
+    r = stuck.post(
+        "/v1/checks",
+        content=b"x" * 9_000_000,
+        headers={"content-type": "application/json"},
+    )
+    assert r.status_code == 413
+
+
+def test_symlinks_from_repo_are_dropped(tmp_path):
+    from judge.service.engine import _drop_links
+
+    (tmp_path / "secret").write_text("ключ сервера")
+    work = tmp_path / "work"
+    (work / "docs").mkdir(parents=True)
+    (work / "docs" / "notes.md").symlink_to(tmp_path / "secret")
+    (work / "README.md").write_text("проект")
+    _drop_links(work)
+    assert sorted(p.name for p in work.rglob("*")) == ["README.md", "docs"]
+
+
+async def test_retry_waits_for_room_in_full_queue():
+    checks = Checks(Broken(), workers=0, deadline=5, max_queue=1)
+    checks.queue.put_nowait("first")
+    later = asyncio.create_task(checks._requeue("again", 0))
+    await asyncio.sleep(0.01)
+    assert not later.done()
+    assert checks.queue.get_nowait() == "first"
+    await later
+    assert checks.queue.get_nowait() == "again"
+
+
+async def test_finished_checks_are_forgotten_after_keep():
+    class Ok:
+        async def judge(self, task, work):
+            return []
+
+    checks = Checks(Ok(), workers=1, deadline=5, keep=0)
+    checks.start()
+    item = checks.submit(task())
+    for _ in range(200):
+        if item.id not in checks.items:
+            break
+        await asyncio.sleep(0.01)
+    await checks.stop()
+    assert item.status == "done"
+    assert item.id not in checks.items
+
+
+async def test_cancel_while_waiting_does_not_leak_metric():
+    class Hang(Limited):
+        async def _call(self, model, system, user):
+            await asyncio.sleep(10)
+
+    llm = Hang(limit=1)
+    first = asyncio.create_task(llm.ask("m", "", ""))
+    second = asyncio.create_task(llm.ask("m", "", ""))
+    await asyncio.sleep(0.01)
+    assert llm.stats.waiting == 1
+    second.cancel()
+    first.cancel()
+    await asyncio.gather(first, second, return_exceptions=True)
+    assert llm.stats.waiting == 0
+    assert llm.stats.inflight == 0
+
+
+async def test_failed_criterion_stops_the_others():
+    class Mixed(Limited):
+        started = 0
+
+        async def _call(self, model, system, user):
+            Mixed.started += 1
+            if "глоссарий" in user:
+                raise RuntimeError("модель упала")
+            await asyncio.sleep(10)
+            return Reply("{}")
+
+    from judge.service.engine import checkout
+
+    t = task()
+    async with checkout(t.work) as w:
+        with pytest.raises(ExceptionGroup):
+            await asyncio.wait_for(B0(Mixed(limit=4), model="m").judge(t, w), 2)

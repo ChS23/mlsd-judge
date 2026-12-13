@@ -6,6 +6,8 @@ WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
+# след прода для JUDGE_ENGINE=replay, обезличенный, лежит в репозитории
+COPY data/eda/runs.csv ./data/eda/runs.csv
 RUN uv sync --frozen --no-dev
 # работа студента недоверенная: сервис не работает от root
 RUN useradd --create-home judge
