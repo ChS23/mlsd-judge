@@ -16,7 +16,7 @@ serve:
 	uv run uvicorn judge.service.app:app --port 8000
 
 # нагрузочный тест без ключей: сервис на заглушке и волна по следу прода,
-# около 10 минут; числа и графики в reports/hw4
+# около 25 минут; числа и графики в reports/hw4
 load:
 	uv run python scripts/hw4_load.py all reports/hw4
 	uv run --group load python scripts/hw4_plots.py reports/hw4

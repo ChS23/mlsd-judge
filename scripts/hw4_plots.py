@@ -4,6 +4,7 @@ uv run --group load python scripts/hw4_plots.py reports/hw4
 """
 
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -33,23 +34,45 @@ plt.rcParams.update(
 )
 
 
+def by_clients(steps: list[dict], key: str) -> tuple[list, list, list, list]:
+    """Медиана и размах по сериям для каждой ступени."""
+    xs = sorted({s["clients"] for s in steps})
+    mid, lo, hi = [], [], []
+    for x in xs:
+        vals = [s[key] for s in steps if s["clients"] == x]
+        mid.append(statistics.median(vals))
+        lo.append(mid[-1] - min(vals))
+        hi.append(max(vals) - mid[-1])
+    return xs, mid, lo, hi
+
+
 def http(out: Path) -> None:
-    steps = json.loads((out / "http.json").read_text())["steps"]
-    x = [s["clients"] for s in steps]
+    data = json.loads((out / "http.json").read_text())
+    steps = data["steps"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.4))
-    a.plot(x, [s["checks_per_s"] for s in steps], "o-", color=BLUE)
-    a.set(xscale="log", xlabel="клиентов одновременно", title="Проверок в секунду")
-    b.plot(x, [s["submit_p95_ms"] for s in steps], "o-", color=BLUE)
-    b.set(
-        xscale="log",
-        xlabel="клиентов одновременно",
-        title="POST /v1/checks, p95, мс",
-    )
+    x, m, lo, hi = by_clients(steps, "checks_per_s")
+    a.errorbar(x, m, yerr=[lo, hi], fmt="o-", color=BLUE, capsize=3)
+    a.set(title="Проверок в секунду")
+    for key, color, name in (
+        ("submit_p95_ms", BLUE, "p95"),
+        ("submit_p99_ms", ORANGE, "p99"),
+    ):
+        x, m, lo, hi = by_clients(steps, key)
+        b.errorbar(x, m, yerr=[lo, hi], fmt="o-", color=color, capsize=3)
+        b.annotate(name, (x[-1], m[-1]), xytext=(6, 0), textcoords="offset points",
+                   va="center", color=INK)  # fmt: skip
+    b.set(title="POST /v1/checks, мс")
     for ax in (a, b):
+        ax.set(xscale="log", xlabel="клиентов одновременно")
         ax.set_xticks(x, [str(v) for v in x])
         ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xlim(right=x[-1] * 1.8)
         ax.set_ylim(bottom=0)
-    fig.suptitle("Сервис на заглушке модели, 30 секунд на ступень", color=INK)
+    n = len({s["series"] for s in steps})
+    fig.suptitle(
+        f"Сервис в Docker, 2 CPU и 1 ГБ, заглушка модели; медиана и размах {n} серий",
+        color=INK,
+    )
     fig.tight_layout()
     fig.savefig(out / "http.png", dpi=150)
 
@@ -95,10 +118,13 @@ def wave(out: Path) -> None:
     fig.tight_layout()
     fig.savefig(out / "wave.png", dpi=150)
 
-    lim = {r["limit"]: r for r in runs if r["exp"] == "limit"}
-    names = ["потолок\nравен квоте", "без\nпотолка"]
-    rows = [lim[6], lim[64]]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3.2))
+    rows = [r for r in runs if r["exp"] == "limit"]
+    names = [
+        "потолок\nравен квоте" if r["limit"] == r["quota"]
+        else f"без потолка,\n{r['retries']} повторов"
+        for r in rows
+    ]  # fmt: skip
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.4))
     for ax, vals, title in (
         (a, [r["done"] for r in rows], "Сдач с вердиктом из 40"),
         (b, [r["llm"]["codes"].get("429", 0) for r in rows], "Ответов модели 429"),
