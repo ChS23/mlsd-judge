@@ -1,0 +1,119 @@
+"""Графики нагрузочного теста из reports/hw4/*.json.
+
+uv run --group load python scripts/hw4_plots.py reports/hw4
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib as mpl
+
+mpl.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
+
+BLUE, ORANGE = "#257de0", "#f47230"
+INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update(
+    {
+        "font.size": 10,
+        "axes.edgecolor": MUTED,
+        "axes.labelcolor": INK,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "grid.color": GRID,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "lines.linewidth": 2,
+        "lines.markersize": 6,
+        "legend.frameon": False,
+    }
+)
+
+
+def http(out: Path) -> None:
+    steps = json.loads((out / "http.json").read_text())["steps"]
+    x = [s["clients"] for s in steps]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.4))
+    a.plot(x, [s["checks_per_s"] for s in steps], "o-", color=BLUE)
+    a.set(xscale="log", xlabel="клиентов одновременно", title="Проверок в секунду")
+    b.plot(x, [s["submit_p95_ms"] for s in steps], "o-", color=BLUE)
+    b.set(
+        xscale="log",
+        xlabel="клиентов одновременно",
+        title="POST /v1/checks, p95, мс",
+    )
+    for ax in (a, b):
+        ax.set_xticks(x, [str(v) for v in x])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_ylim(bottom=0)
+    fig.suptitle("Сервис на заглушке модели, 30 секунд на ступень", color=INK)
+    fig.tight_layout()
+    fig.savefig(out / "http.png", dpi=150)
+
+
+def wave(out: Path) -> None:
+    runs = json.loads((out / "wave.json").read_text())["runs"]
+    scale = [r for r in runs if r["exp"] == "scale"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.6))
+    for n, color in ((40, BLUE), (120, ORANGE)):
+        rs = [r for r in scale if r["n"] == n]
+        q = [r["quota"] for r in rs]
+        a.plot(q, [r["check_p95_min"] for r in rs], "o-", color=color)
+        a.annotate(
+            f"{n} сдач",
+            (q[-1], rs[-1]["check_p95_min"]),
+            xytext=(6, 0),
+            textcoords="offset points",
+            va="center",
+            color=INK,
+        )
+        b.plot(q, [r["wave_minutes"] for r in rs], "o-", color=color)
+        b.annotate(
+            f"{n} сдач",
+            (q[-1], rs[-1]["wave_minutes"]),
+            xytext=(6, 0),
+            textcoords="offset points",
+            va="center",
+            color=INK,
+        )
+    a.axhline(10, color=MUTED, linestyle="--", linewidth=1)
+    a.annotate("цель 10 мин", (6, 10), xytext=(0, 4), textcoords="offset points",
+               color=MUTED)  # fmt: skip
+    a.set(title="Сдача до вердикта, p95, мин")
+    b.set(title="Вся волна, мин")
+    for ax in (a, b):
+        ax.set(xscale="log", xlabel="квота модели = обработчиков")
+        qs = sorted({r["quota"] for r in scale})
+        ax.set_xticks(qs, [str(v) for v in qs])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xlim(right=qs[-1] * 1.9)
+        ax.set_ylim(bottom=0)
+    fig.suptitle("Волна сдач по следу проверок прода", color=INK)
+    fig.tight_layout()
+    fig.savefig(out / "wave.png", dpi=150)
+
+    lim = {r["limit"]: r for r in runs if r["exp"] == "limit"}
+    names = ["потолок\nравен квоте", "без\nпотолка"]
+    rows = [lim[6], lim[64]]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3.2))
+    for ax, vals, title in (
+        (a, [r["done"] for r in rows], "Сдач с вердиктом из 40"),
+        (b, [r["llm"]["codes"].get("429", 0) for r in rows], "Ответов модели 429"),
+    ):
+        bars = ax.bar(names, vals, color=BLUE, width=0.5)
+        ax.bar_label(bars, color=INK, padding=2)
+        ax.set_title(title)
+        ax.grid(axis="x", visible=False)
+        ax.margins(y=0.15)
+    fig.suptitle("Волна 40 сдач, квота 6, обработчиков 12", color=INK)
+    fig.tight_layout()
+    fig.savefig(out / "limit.png", dpi=150)
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1])
+    http(out)
+    wave(out)
