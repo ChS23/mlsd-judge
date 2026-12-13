@@ -75,7 +75,7 @@ uv run python scripts/hw3_analyze.py data/raw/hw3
 ```bash
 make serve                  # http://localhost:8000/docs, модель-заглушка
 docker compose up --build   # то же в контейнере с лимитами раннера
-make load                   # нагрузочный тест, около 10 минут, без ключей
+make load                   # нагрузочный тест, около 25 минут, без ключей
 ```
 
 Поставить проверку и забрать вердикты:
