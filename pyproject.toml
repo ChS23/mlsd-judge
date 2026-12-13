@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Проверка студенческих работ LLM-агентом: оценка качества и цикл улучшения"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "httpx>=0.28",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -16,6 +18,7 @@ packages = ["src/judge"]
 [dependency-groups]
 dev = [
     "pre-commit>=4",
+    "pytest>=8",
     "ruff>=0.15.7",
     "ty>=0.0.24",
 ]
@@ -72,3 +75,7 @@ python = ".venv"
 [tool.ty.src]
 # Ноутбуки исследовательские, их проверяет ruff
 exclude = [".venv/", "notebooks/"]
+
+[tool.pytest.ini_options]
+# в data/raw лежат склонированные репозитории сдач, их тесты не наши
+testpaths = ["tests"]
