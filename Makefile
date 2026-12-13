@@ -18,5 +18,6 @@ serve:
 # нагрузочный тест без ключей: сервис на заглушке и волна по следу прода,
 # около 25 минут; числа и графики в reports/hw4
 load:
+	docker build -q -t mlsd-judge:hw4 .
 	uv run python scripts/hw4_load.py all reports/hw4
 	uv run --group load python scripts/hw4_plots.py reports/hw4
