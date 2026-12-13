@@ -70,6 +70,28 @@ make eda     # заново выполняет notebooks/eda.ipynb на data/eda
 uv run python scripts/hw3_analyze.py data/raw/hw3
 ```
 
+### Сервис судьи
+
+```bash
+make serve                  # http://localhost:8000/docs, модель-заглушка
+docker compose up --build   # то же в контейнере с лимитами раннера
+make load                   # нагрузочный тест, около 10 минут, без ключей
+```
+
+Поставить проверку и забрать вердикты:
+
+```bash
+curl -X POST localhost:8000/v1/checks -H 'content-type: application/json' \
+  -d '{"work": {"repo": {"url": "https://github.com/ChS23/mlsd-judge"}},
+       "criteria": [{"id": "run", "text": "В README описано, как запустить проект"}]}'
+curl localhost:8000/v1/checks/<id>
+```
+
+С настоящей моделью нужны `LLM_BASE_URL` и `LLM_API_KEY` в `.env`,
+остальные настройки описаны в `src/judge/service/app.py`. Устройство,
+инфраструктура и результаты нагрузки в разделе 4
+[дизайн-документа](docs/ml_system_design_doc.md#4-внедрение).
+
 Перед каждым коммитом pre-commit проверяет форматирование файлов, ищет
 секреты (`gitleaks`), сверяет `uv.lock` с `pyproject.toml`, запускает
 ruff и ty и проверяет, что сообщение коммита написано по
@@ -77,11 +99,11 @@ ruff и ty и проверяет, что сообщение коммита на�
 
 ## Структура
 
-    src/judge/       код судьи
+    src/judge/       код судьи: B0 и сервис (service/)
     docs/            дизайн-документ и протокол разметки
     scripts/         сборка пакета для слепой разметки и обезличивание
     notebooks/       EDA, запуск: uv sync --group eda
-    reports/         отчёты EDA и ДЗ 3
+    reports/         отчёты EDA и ДЗ 3, нагрузка ДЗ 4 (hw4/)
     data/eda/        обезличенные таблицы EDA
     data/hw3/        обезличенные вердикты эталона ДЗ 3
     pyproject.toml   зависимости и настройки ruff и ty
@@ -95,4 +117,4 @@ ruff и ty и проверяет, что сообщение коммита на�
 | 1 | настройка репозитория, дизайн-документ |
 | 2 | EDA, эталон, мутации, метрики |
 | 3 | сравнение бейзлайна и MVP на эталоне ([отчёт](reports/hw3.md)), подготовка пилота (раздел 3 [дизайн-документа](docs/ml_system_design_doc.md)) |
-| 4 | сервис, архитектура, нагрузочное тестирование |
+| 4 | сервис судьи (`src/judge/service`), архитектура, инфраструктура и нагрузочный тест (раздел 4 [дизайн-документа](docs/ml_system_design_doc.md#4-внедрение)) |
