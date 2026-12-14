@@ -24,6 +24,7 @@ import argparse
 import csv
 import gzip
 import json
+import random
 import statistics
 import sys
 from collections import Counter
@@ -39,12 +40,13 @@ from judge.metrics import CLOSED, OPEN, UNSURE, Item, estimate, paired_diff, sco
 
 RU = {"закрыт": True, "не закрыт": False}
 STATE = {"closed": CLOSED, "open": OPEN, "unsure": UNSURE}
-SYSTEMS = ["prod", "b0", "mvp_base", "mvp"]
+SYSTEMS = ["prod", "b0", "mvp_base", "mvp", "mvp_all"]
 NAMES = {
     "prod": "судья на проде",
     "b0": "B0",
     "mvp_base": "MVP без передачи",
     "mvp": "MVP",
+    "mvp_all": "MVP, без ответа → человеку",
 }
 PARTS = {
     "4 курс, рабочая": lambda e: e["course"] == "c4" and e["part"] == "work",
@@ -123,6 +125,9 @@ def collect(folder: Path) -> list[dict]:
                 "b0": b0.get(cid),
                 "mvp_base": base,
                 "mvp": state,
+                # как в сервисе: не ответил, значит вердикт уходит человеку;
+                # так знаменатель тот же, что у прода и B0 (замечание к ДЗ 3)
+                "mvp_all": state or UNSURE,
                 "codex": codex.get("label"),
                 "human": h.get("label"),
                 "human_source": h.get("source"),
@@ -158,7 +163,7 @@ def items_of(rows: list[dict]) -> list[Item]:
             )
             continue
         proxy = RU[r["codex"]]
-        answers = [r[s] for s in SYSTEMS if r[s]]
+        answers = [r[s] for s in SYSTEMS if r[s] and s != "mvp_all"]
         disagree = any((a == CLOSED) != proxy or a == UNSURE for a in answers)
         if not disagree and not pick_agreement(r["id"]):
             human = None  # не из случайной части: поправку не смещаем
@@ -285,6 +290,73 @@ def labels(rows: list[dict], out: list[str]) -> None:
     ]
 
 
+ACCEPTED = "метка Codex, автор принял после разбора доводов"
+
+
+def sensitivity(rows: list[dict], out: list[str], reps: int = 300) -> None:
+    """Насколько выводы держатся на метках Codex, которые автор принял.
+
+    Частоту ошибок Codex на принятых метках из независимо проверенных не
+    взять: те агент отбирал как сомнительные, ошибок там больше. Поэтому
+    перебираем её: с частотой p переворачиваем принятые метки в одну
+    сторону и смотрим, остаётся ли MVP лучше прода.
+    """
+    accepted = [r for r in rows if r["human_source"] == ACCEPTED]
+    out += [
+        "### Устойчивость к принятым меткам Codex",
+        "",
+        f"Принятых без открытия работы меток Codex {len(accepted)}. С частотой p "
+        "считаем их неверными в одну сторону и переворачиваем, "
+        f"{reps} повторов, точечные оценки без бутстрепа. В ячейках медиана "
+        "ошибок среди закрытых у MVP и у прода и доля повторов, где у MVP "
+        "потери L меньше.",
+        "",
+        "| Сценарий | p | 4 курс, рабочая | Отложенное вместе |",
+        "|---|---|---|---|",
+    ]
+    parts = {k: PARTS[k] for k in ("4 курс, рабочая", "отложенное вместе")}
+    rng = random.Random(7)  # noqa: S311 не криптография, повторяемый перебор
+    for name, wrong in (
+        ("Codex строже: «не закрыт» на деле закрыт", "не закрыт"),
+        ("Codex мягче: «закрыт» на деле не закрыт", "закрыт"),
+    ):
+        for p in (0.05, 0.1, 0.2):
+            fc: dict[tuple, list] = {}
+            wins: Counter = Counter()
+            for _ in range(reps):
+                alt = []
+                for r in rows:
+                    r2 = dict(r)
+                    if (
+                        r["human_source"] == ACCEPTED
+                        and r["human"] == wrong
+                        and rng.random() < p
+                    ):
+                        r2["human"] = "закрыт" if wrong == "не закрыт" else "не закрыт"
+                    alt.append(r2)
+                its = items_of(alt)
+                for part, keep in parts.items():
+                    ids = {r["id"] for r in alt if keep(r)}
+                    sub = [it for it in its if it.key in ids]
+                    loss = {}
+                    for sys_ in ("prod", "mvp_all"):
+                        pred = {
+                            r["id"]: r[sys_] for r in alt if r[sys_] and r["id"] in ids
+                        }
+                        sc = scores([it for it in sub if it.key in pred], pred)
+                        fc.setdefault((part, sys_), []).append(sc.false_closed)
+                        loss[sys_] = sc.loss
+                    wins[part] += loss["mvp_all"] < loss["prod"]
+            cells = [
+                f"{pct(statistics.median(fc[(part, 'mvp_all')]))} против "
+                f"{pct(statistics.median(fc[(part, 'prod')]))}, "
+                f"L лучше в {100 * wins[part] / reps:.0f}%"
+                for part in parts
+            ]
+            out.append(f"| {name} | {p:.2f} | " + " | ".join(cells) + " |")
+    out.append("")
+
+
 def costs(folder: Path, out: list[str]) -> None:
     # пересуд на готовой разведке времени и токенов разведки не несёт
     runs = []
@@ -342,6 +414,7 @@ def main() -> None:
     labels(rows, out)
     table(rows, its, out)
     admission(rows, its, out)
+    sensitivity(rows, out)
     costs(args.folder, out)
     Path("reports/hw3_tables.md").write_text("\n".join(out), "utf-8")
     print("\n".join(out))

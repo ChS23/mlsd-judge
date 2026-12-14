@@ -1,0 +1,16 @@
+# Сервис судьи с лимитами как у одного раннера. Без LLM_BASE_URL работает
+# заглушка модели; ключ к настоящей кладётся в .env рядом, в git он не идёт.
+services:
+  judge:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JUDGE_WORKERS: ${JUDGE_WORKERS:-4}
+      JUDGE_LLM_LIMIT: ${JUDGE_LLM_LIMIT:-8}
+    deploy:
+      resources:
+        limits: {cpus: "2", memory: 1g}
+    restart: unless-stopped
