@@ -171,6 +171,20 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def chunk_of(quote: dict[str, Any], picked: list[Chunk]) -> Chunk | None:
+    """Кусок, на который ссылается цитата, или None.
+
+    Номера с единицы. Ноль и отрицательные отбрасываем: в Python
+    ``picked[-1]`` это последний кусок, и цитата из него прошла бы под
+    чужим номером.
+    """
+    try:
+        n = int(quote.get("chunk") or 0)
+    except (TypeError, ValueError):
+        return None
+    return picked[n - 1] if 1 <= n <= len(picked) else None
+
+
 def verify(answer: dict[str, Any], picked: list[Chunk]) -> str:
     """Итоговый ответ после сверки цитат."""
     state = answer.get("state")
@@ -179,9 +193,8 @@ def verify(answer: dict[str, Any], picked: list[Chunk]) -> str:
     if state != "closed":
         return state
     for q in answer.get("quotes") or []:
-        try:
-            chunk = picked[int(q.get("chunk")) - 1]
-        except (TypeError, ValueError, IndexError):
+        chunk = chunk_of(q, picked)
+        if chunk is None:
             continue
         text = _norm(str(q.get("text") or ""))
         if len(text) >= 8 and text in _norm(chunk.text):

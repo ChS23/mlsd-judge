@@ -184,9 +184,8 @@ class B0:
 def _quotes(answer: dict, picked: list[b0.Chunk]) -> list[Quote]:
     out = []
     for q in answer.get("quotes") or []:
-        try:
-            chunk = picked[int(q.get("chunk")) - 1]
-        except (TypeError, ValueError, IndexError):
+        chunk = b0.chunk_of(q, picked)
+        if chunk is None:
             continue
         out.append(Quote(path=chunk.path, line=chunk.start, text=str(q.get("text"))))
     return out

@@ -43,6 +43,20 @@ def test_closed_needs_real_quote():
     assert verify({}, picked) == "unsure"
 
 
+def test_quote_number_must_be_in_range():
+    # Python читает picked[-1] как последний кусок: ноль и минус не должны
+    # засчитывать цитату под чужим номером (замечание WooperWise к ДЗ 3)
+    picked = [
+        Chunk("README.md", 1, "Проект"),
+        Chunk("docs/metrics.md", 1, "Метрика North Star: 30 активных команд"),
+    ]
+    for n in (0, -1, 3, "x", None):
+        bad = {"state": "closed", "quotes": [{"chunk": n, "text": "North Star: 30"}]}
+        assert verify(bad, picked) == "unsure", n
+    good = {"state": "closed", "quotes": [{"chunk": 2, "text": "North Star: 30"}]}
+    assert verify(good, picked) == "closed"
+
+
 def test_docx_paragraphs(tmp_path):
     path = tmp_path / "work.docx"
     body = (
