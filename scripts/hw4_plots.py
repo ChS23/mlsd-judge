@@ -74,7 +74,7 @@ def http(out: Path) -> None:
         color=INK,
     )
     fig.tight_layout()
-    fig.savefig(out / "http.png", dpi=150)
+    fig.savefig(out / "http.svg", metadata={"Date": None})
 
 
 def wave(out: Path) -> None:
@@ -116,7 +116,7 @@ def wave(out: Path) -> None:
         ax.set_ylim(bottom=0)
     fig.suptitle("Волна сдач по следу проверок прода", color=INK)
     fig.tight_layout()
-    fig.savefig(out / "wave.png", dpi=150)
+    fig.savefig(out / "wave.svg", metadata={"Date": None})
 
     rows = [r for r in runs if r["exp"] == "limit"]
     names = [
@@ -136,7 +136,7 @@ def wave(out: Path) -> None:
         ax.margins(y=0.15)
     fig.suptitle("Волна 40 сдач, квота 6, обработчиков 12", color=INK)
     fig.tight_layout()
-    fig.savefig(out / "limit.png", dpi=150)
+    fig.savefig(out / "limit.svg", metadata={"Date": None})
 
 
 if __name__ == "__main__":
