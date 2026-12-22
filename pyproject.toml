@@ -5,7 +5,9 @@ description = "Проверка студенческих работ LLM-аген
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.168.0",
     "httpx>=0.28",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [build-system]
@@ -19,6 +21,7 @@ packages = ["src/judge"]
 dev = [
     "pre-commit>=4",
     "pytest>=8",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.15.7",
     "ty>=0.0.24",
 ]
@@ -27,6 +30,9 @@ eda = [
     "matplotlib>=3.11.2",
     "nbconvert>=7.17.2",
     "pandas>=3.1.0",
+]
+load = [
+    "matplotlib>=3.11.2",
 ]
 
 [tool.ruff]
@@ -79,3 +85,5 @@ exclude = [".venv/", "notebooks/"]
 [tool.pytest.ini_options]
 # в data/raw лежат склонированные репозитории сдач, их тесты не наши
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

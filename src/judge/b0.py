@@ -28,9 +28,12 @@ import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import httpx
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 TEXT = {
     ".md", ".txt", ".py", ".ipynb", ".json", ".yaml", ".yml", ".toml", ".csv",
@@ -63,8 +66,8 @@ class Chunk:
     text: str
 
 
-def chunks_of(work: Path) -> list[Chunk]:
-    out: list[Chunk] = []
+def texts(work: Path) -> Iterator[Path]:
+    """Файлы работы, которые судья читает как текст."""
     for p in sorted(work.rglob("*")):
         if not p.is_file() or any(part in SKIP_DIRS for part in p.parts):
             continue
@@ -74,8 +77,13 @@ def chunks_of(work: Path) -> list[Chunk]:
             "readme",
         }:
             continue
-        if p.stat().st_size > MAX_FILE:
-            continue
+        if p.stat().st_size <= MAX_FILE:
+            yield p
+
+
+def chunks_of(work: Path) -> list[Chunk]:
+    out: list[Chunk] = []
+    for p in texts(work):
         if p.suffix.lower() == ".docx":
             text = docx_text(p)
         else:
@@ -171,6 +179,20 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def chunk_of(quote: dict[str, Any], picked: list[Chunk]) -> Chunk | None:
+    """Кусок, на который ссылается цитата, или None.
+
+    Номера с единицы. Ноль и отрицательные отбрасываем: в Python
+    ``picked[-1]`` это последний кусок, и цитата из него прошла бы под
+    чужим номером.
+    """
+    try:
+        n = int(quote.get("chunk") or 0)
+    except (TypeError, ValueError):
+        return None
+    return picked[n - 1] if 1 <= n <= len(picked) else None
+
+
 def verify(answer: dict[str, Any], picked: list[Chunk]) -> str:
     """Итоговый ответ после сверки цитат."""
     state = answer.get("state")
@@ -179,9 +201,8 @@ def verify(answer: dict[str, Any], picked: list[Chunk]) -> str:
     if state != "closed":
         return state
     for q in answer.get("quotes") or []:
-        try:
-            chunk = picked[int(q.get("chunk")) - 1]
-        except (TypeError, ValueError, IndexError):
+        chunk = chunk_of(q, picked)
+        if chunk is None:
             continue
         text = _norm(str(q.get("text") or ""))
         if len(text) >= 8 and text in _norm(chunk.text):

@@ -13,5 +13,6 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
       - run: uv sync --group eda
       - run: make check
+      - run: uv run pytest -q
       - name: EDA повторяется на опубликованных данных
         run: make eda
