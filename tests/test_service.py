@@ -2,6 +2,8 @@
 
 import asyncio
 import json
+import os
+import subprocess
 import time
 
 import httpx
@@ -272,6 +274,99 @@ def test_huge_body_is_cut_before_parsing(stuck):
         headers={"content-type": "application/json"},
     )
     assert r.status_code == 413
+
+
+def test_huge_body_without_length_is_cut_too(stuck):
+    # тело генератором уходит частями, без Content-Length
+    parts = (b"x" * 1_000_000 for _ in range(9))
+    r = stuck.post(
+        "/v1/checks", content=parts, headers={"content-type": "application/json"}
+    )
+    assert "content-length" not in r.request.headers
+    assert r.status_code == 413
+
+
+def test_small_body_in_parts_is_accepted(stuck):
+    body = json.dumps({"work": {"files": WORK}, "criteria": CRITERIA}).encode()
+    parts = (body[i : i + 10] for i in range(0, len(body), 10))
+    r = stuck.post(
+        "/v1/checks", content=parts, headers={"content-type": "application/json"}
+    )
+    assert r.status_code == 202
+
+
+@pytest.fixture
+def origin(tmp_path, monkeypatch):
+    """Репозиторий на диске вместо GitHub: три файла, один коммит."""
+    from judge.service import engine
+
+    monkeypatch.setitem(engine.GIT_ENV, "GIT_ALLOW_PROTOCOL", "file")
+    repo = tmp_path / "origin"
+    (repo / "docs").mkdir(parents=True)
+    (repo / "README.md").write_text("проект")
+    (repo / "docs" / "a.md").write_text("текст " * 100)
+    (repo / "photo.png").write_bytes(os.urandom(300_000))
+    who = ("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false")
+    for args in (("init", "-q"), ("add", "."), (*who, "commit", "-qm", "x")):
+        subprocess.run(["git", "-C", str(repo), *args], check=True)
+    return repo.as_uri()
+
+
+async def test_repo_within_limits_is_checked_out(origin, tmp_path):
+    from judge.service.engine import _fetch
+
+    root = tmp_path / "work"
+    await _fetch(root, origin, "HEAD")
+    assert (root / "docs" / "a.md").read_text().startswith("текст")
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "why"),
+    [
+        ("MAX_FILES", 2, "файлов"),
+        ("MAX_CHARS", 100, "символов"),
+        ("MAX_REPO_BYTES", 100_000, "МБ"),
+    ],
+)
+async def test_big_repo_is_refused(origin, tmp_path, monkeypatch, name, value, why):
+    from judge.service import engine
+
+    monkeypatch.setattr(engine, name, value)
+    root = tmp_path / "work"
+    with pytest.raises(engine.TooBig, match=why):
+        await engine._fetch(root, origin, "HEAD")
+    if name == "MAX_FILES":
+        assert not (root / "README.md").exists()  # отказ до выгрузки
+
+
+async def test_big_repo_goes_to_human_without_retries():
+    from judge.service.engine import TooBig
+
+    class Big:
+        async def judge(self, task, work):
+            raise TooBig("больше потолка")
+
+    checks = Checks(Big(), workers=1, deadline=5, backoff=(0, 0))
+    checks.start()
+    item = checks.submit(task())
+    await wait(checks, item.id)
+    await checks.stop()
+    assert (item.status, item.attempt) == ("to_human", 1)
+
+
+async def test_check_seconds_do_not_include_queue():
+    class Fast:
+        async def judge(self, task, work):
+            return []
+
+    checks = Checks(Fast(), workers=1, deadline=5)
+    item = checks.submit(task())
+    item.created_at -= 100  # как будто долго ждала
+    checks.start()
+    await wait(checks, item.id)
+    await checks.stop()
+    assert checks.totals.waited[0] >= 100
+    assert checks.totals.seconds[0] < 5
 
 
 def test_symlinks_from_repo_are_dropped(tmp_path):

@@ -35,6 +35,8 @@ class Repo(BaseModel):
 
 MAX_FILES = 2000
 MAX_CHARS = 5_000_000
+# репозиторий вместе с историей и картинками, на диске
+MAX_REPO_BYTES = 200_000_000
 
 
 class Work(BaseModel):

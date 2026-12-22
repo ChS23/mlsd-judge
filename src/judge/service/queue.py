@@ -17,7 +17,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from judge.service.engine import checkout
+from judge.service.engine import TooBig, checkout
 from judge.service.models import CheckView, State, Verdict
 
 if TYPE_CHECKING:
@@ -142,7 +142,7 @@ class Checks:
                 n,
                 item.error,
             )
-            if item.attempt < MAX_ATTEMPTS:
+            if item.attempt < MAX_ATTEMPTS and not isinstance(e, TooBig):
                 self.totals.retries += 1
                 item.status = "queued"
                 delay = self.backoff[min(item.attempt, len(self.backoff)) - 1]
@@ -150,7 +150,8 @@ class Checks:
                 self._later.add(task)
                 task.add_done_callback(self._later.discard)
                 return
-            # попытки кончились: каждый критерий ждёт человека, сдача не теряется
+            # попытки кончились или не помогут: каждый критерий ждёт человека,
+            # сдача не теряется
             item.status = "to_human"
             item.verdicts = [
                 Verdict(criterion=c.id, state=State.unsure, reason="проверка не дошла")
@@ -161,7 +162,8 @@ class Checks:
             item.status, item.error = "done", None
             self.totals.done += 1
         item.finished_at = time.time()
-        self.totals.seconds.append(item.finished_at - item.created_at)
+        # без ожидания в очереди: оно в своей метрике
+        self.totals.seconds.append(item.finished_at - item.started_at)
         del self.totals.seconds[:-5000]
         del self.totals.waited[:-5000]
         self._forget_old()

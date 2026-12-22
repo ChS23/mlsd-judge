@@ -40,8 +40,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse, PlainTextResponse
+from starlette.datastructures import Headers
 
 from judge.service.engine import B0, external
 from judge.service.llm import OpenAICompatible, Stub
@@ -52,7 +53,9 @@ from judge.service.queue import Checks
 from judge.service.replay import Replay, load_trace
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Callable
+    from collections.abc import AsyncGenerator
+
+    from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
     from judge.service.engine import Engine
     from judge.service.llm import LLM
@@ -117,13 +120,41 @@ MAX_BODY = 8_000_000
 RETRY_AFTER = {"Retry-After": "30"}
 
 
-@app.middleware("http")
-async def body_limit(request: Request, call_next: Callable) -> Response:
-    # большое тело отсекаем до разбора JSON, а не после
-    size = request.headers.get("content-length")
-    if size is not None and int(size) > MAX_BODY:
-        return JSONResponse({"detail": "задание больше 8 МБ"}, status_code=413)
-    return await call_next(request)
+class BodyLimit:
+    """Большое тело отсекаем до разбора JSON.
+
+    Считаем сами байты, а не верим ``Content-Length``: при передаче частями
+    (``Transfer-Encoding: chunked``) этого заголовка нет.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        size = Headers(scope=scope).get("content-length", "0")
+        got, parts = 0, []
+        big, more = int(size) > MAX_BODY, True
+        while more and not big:
+            message = await receive()
+            parts.append(message)
+            got += len(message.get("body", b""))
+            big, more = got > MAX_BODY, message.get("more_body", False)
+        if big:
+            refuse = JSONResponse({"detail": "задание больше 8 МБ"}, status_code=413)
+            await refuse(scope, receive, send)
+            return
+        ready = iter(parts)
+
+        async def replay() -> Message:
+            return next(ready, None) or await receive()
+
+        await self.app(scope, replay, send)
+
+
+app.add_middleware(BodyLimit)
 
 
 @app.post("/v1/checks", status_code=202)

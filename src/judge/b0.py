@@ -28,9 +28,12 @@ import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import httpx
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 TEXT = {
     ".md", ".txt", ".py", ".ipynb", ".json", ".yaml", ".yml", ".toml", ".csv",
@@ -63,8 +66,8 @@ class Chunk:
     text: str
 
 
-def chunks_of(work: Path) -> list[Chunk]:
-    out: list[Chunk] = []
+def texts(work: Path) -> Iterator[Path]:
+    """Файлы работы, которые судья читает как текст."""
     for p in sorted(work.rglob("*")):
         if not p.is_file() or any(part in SKIP_DIRS for part in p.parts):
             continue
@@ -74,8 +77,13 @@ def chunks_of(work: Path) -> list[Chunk]:
             "readme",
         }:
             continue
-        if p.stat().st_size > MAX_FILE:
-            continue
+        if p.stat().st_size <= MAX_FILE:
+            yield p
+
+
+def chunks_of(work: Path) -> list[Chunk]:
+    out: list[Chunk] = []
+    for p in texts(work):
         if p.suffix.lower() == ".docx":
             text = docx_text(p)
         else:
