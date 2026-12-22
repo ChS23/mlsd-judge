@@ -48,6 +48,8 @@ NAMES = {
     "mvp": "MVP",
     "mvp_all": "MVP, без ответа → человеку",
 }
+# судьи без модели: с чем сравнивать, чтобы понять, есть ли от судьи толк
+CONSTANTS = {"всегда «закрыт»": CLOSED, "всегда «не уверен»": UNSURE}
 PARTS = {
     "4 курс, рабочая": lambda e: e["course"] == "c4" and e["part"] == "work",
     "4 курс, отложенная": lambda e: e["course"] == "c4" and e["part"] == "holdout",
@@ -200,19 +202,23 @@ def table(rows: list[dict], its: list[Item], out: list[str]) -> None:
             f"Вердиктов с истиной: {len(sub)}, команд: {len({i.team for i in sub})}.",
             "",
             "| Версия | Ошибки среди закрытых | Ложные «не закрыт» "
-            "| Закрытые среди невыполненных | Покрытие | Потери L | n |",
-            "|---|---|---|---|---|---|---|",
+            "| Закрытые среди невыполненных | Покрытие | Потери L | κ | n |",
+            "|---|---|---|---|---|---|---|---|",
         ]
-        for s in SYSTEMS:
-            pred = {r["id"]: r[s] for r in rows if r[s] and r["id"] in ids}
+        answers = {
+            NAMES[s]: {r["id"]: r[s] for r in rows if r[s] and r["id"] in ids}
+            for s in SYSTEMS
+        }
+        for name, state in CONSTANTS.items():
+            answers[name] = dict.fromkeys(ids, state)
+        for name, pred in answers.items():
             common = [it for it in sub if it.key in pred]
             if not common:
                 continue
             if len(common) < MIN_N:
                 # на пяти вердиктах доля прыгает от 0 до 100%, это не оценка
                 out.append(
-                    f"| {NAMES[s]} | мало вердиктов, не считаем | | | | "
-                    f"| {len(common)} |"
+                    f"| {name} | мало вердиктов, не считаем | | | | | | {len(common)} |"
                 )
                 continue
 
@@ -230,7 +236,10 @@ def table(rows: list[dict], its: list[Item], out: list[str]) -> None:
                 cells.append(f"{pct(est.value)} [{pct(est.low)}; {pct(est.high)}]")
             est = estimate(common, lambda xs: stat(xs, "loss"), n=1000)
             cells.append(f"{est.value:.3f} [{est.low:.3f}; {est.high:.3f}]")
-            out.append(f"| {NAMES[s]} | " + " | ".join(cells) + f" | {len(common)} |")
+            est = estimate(common, lambda xs: stat(xs, "kappa"), n=1000)
+            # у константы без уверенных ответов каппы нет
+            cells.append("—" if est.value != est.value else str(est))
+            out.append(f"| {name} | " + " | ".join(cells) + f" | {len(common)} |")
         out.append("")
 
 

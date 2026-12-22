@@ -109,7 +109,7 @@ class Checks:
         old = [
             i
             for i, it in self.items.items()
-            if it.finished_at is not None and it.finished_at < edge
+            if it.finished_at is not None and it.finished_at <= edge
         ]
         for i in old:
             del self.items[i]
