@@ -105,6 +105,8 @@ class Scores:
     # средние потери на вердикт по функции из этапа 2 раздела 2.3:
     # 5 за ложное «закрыт», 1 за ложное «не закрыт», 0,5 за «не уверен»
     loss: float = math.nan
+    # каппа Коэна между судьёй и истиной на уверенных ответах
+    kappa: float = math.nan
 
 
 def _ratio(a: float, b: float) -> float:
@@ -123,6 +125,7 @@ def scores(items: Sequence[Item], pred: dict[str, str]) -> Scores:
 
     closed_bad = ppi_total(its, count(CLOSED, False))
     open_good = ppi_total(its, count(OPEN, True))
+    sure_good = ppi_total(its, count(CLOSED, True)) + open_good
     failed = ppi_total(its, lambda _it, t: float(not t))
     total = sum(it.weight for it in its)
     passed = total - failed
@@ -139,7 +142,20 @@ def scores(items: Sequence[Item], pred: dict[str, str]) -> Scores:
             LOSS_CLOSED * closed_bad + LOSS_OPEN * open_good + LOSS_UNSURE * n_unsure,
             total,
         ),
+        kappa=_kappa(n_closed, n_open, closed_bad, open_good, sure_good),
     )
+
+
+def _kappa(
+    closed: float, opened: float, closed_bad: float, open_good: float, good: float
+) -> float:
+    """Каппа по суммам с весами: ответ судьи против истины."""
+    n = closed + opened
+    if n <= 0:
+        return math.nan
+    agree = 1 - (closed_bad + open_good) / n
+    chance = (closed * good + opened * (n - good)) / n**2
+    return _ratio(agree - chance, 1 - chance)
 
 
 def kappa(a: Sequence[bool], b: Sequence[bool]) -> float:
